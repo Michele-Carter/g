@@ -126,13 +126,14 @@ export function LogForm({ logType }: LogFormProps) {
   const form = useForm<FormSchemaType>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      date: new Date(),
+      date: undefined,
       ...(['weight', 'protein', 'calories', 'neck', 'waist', 'hips'].reduce((acc, key) => {
         if(formSchema.shape[key as keyof FormSchemaType]) {
           (acc as any)[key] = '';
         }
         return acc;
-      }, {}))
+      }, {})),
+       ...(logType === 'photos' ? { photo: null, notes: '' } : {})
     }
   });
 
