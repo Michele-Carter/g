@@ -8,6 +8,7 @@ import 'react-day-picker/dist/style.css';
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./select";
+import { ScrollArea } from "./scroll-area";
 
 export type CalendarProps = React.ComponentProps<typeof DayPicker>
 
@@ -77,11 +78,11 @@ function Calendar({
                 handleChange(value);
               }}
             >
-              <SelectTrigger className="pr-1.5 focus:ring-0 h-7 w-fit">
+              <SelectTrigger className="pr-1.5 focus:ring-0">
                 <SelectValue>{selected?.props?.children}</SelectValue>
               </SelectTrigger>
               <SelectContent position="popper">
-                <div className="max-h-48 overflow-y-auto">
+                <ScrollArea className="h-80">
                   {options.map((option, id: number) => (
                     <SelectItem
                       key={`${option.props.value}-${id}`}
@@ -90,7 +91,7 @@ function Calendar({
                       {option.props.children}
                     </SelectItem>
                   ))}
-                </div>
+                </ScrollArea>
               </SelectContent>
             </Select>
           );
