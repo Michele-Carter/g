@@ -1,0 +1,366 @@
+'use client';
+
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import {
+  addDoc,
+  collection,
+  serverTimestamp,
+  Timestamp,
+} from 'firebase/firestore';
+import { useFirebase } from '@/firebase';
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from '@/components/ui/card';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { DatePickerWithMonth } from '@/components/ui/date-picker-with-month';
+import { useToast } from '@/hooks/use-toast';
+import {
+  Scale,
+  Beef,
+  Flame,
+  PersonStanding,
+  Camera,
+  Upload,
+} from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { useState, useTransition } from 'react';
+import { getStorage, ref, uploadString, getDownloadURL } from 'firebase/storage';
+
+const getLogSchema = (logType: string) => {
+  switch (logType) {
+    case 'weight':
+      return z.object({
+        date: z.date(),
+        weight: z.coerce.number().min(1, 'Weight is required'),
+      });
+    case 'protein':
+      return z.object({
+        date: z.date(),
+        protein: z.coerce.number().min(1, 'Protein is required'),
+      });
+    case 'calories':
+      return z.object({
+        date: z.date(),
+        calories: z.coerce.number().min(1, 'Calories are required'),
+      });
+    case 'measurements':
+      return z.object({
+        date: z.date(),
+        neck: z.coerce.number().min(1, 'Neck measurement is required'),
+        waist: z.coerce.number().min(1, 'Waist measurement is required'),
+        hips: z.coerce.number().min(1, 'Hips measurement is required'),
+      });
+    case 'photos':
+       return z.object({
+        date: z.date(),
+        photo: z.any().refine((file) => file, "Photo is required."),
+        notes: z.string().optional(),
+      });
+    default:
+      return z.object({});
+  }
+};
+
+const logTypeDetails = {
+  weight: {
+    title: 'Log Weight',
+    description: 'Add a new weight entry.',
+    icon: <Scale className="h-6 w-6" />,
+    collectionName: 'weightLogs',
+  },
+  protein: {
+    title: 'Log Protein',
+    description: 'Add a new protein intake entry.',
+    icon: <Beef className="h-6 w-6" />,
+    collectionName: 'proteinLogs',
+  },
+  calories: {
+    title: 'Log Calories',
+    description: 'Add a new calorie intake entry.',
+    icon: <Flame className="h-6 w-6" />,
+    collectionName: 'calorieLogs',
+  },
+  measurements: {
+    title: 'Log Measurements',
+    description: 'Add a new body measurement entry.',
+    icon: <PersonStanding className="h-6 w-6" />,
+    collectionName: 'measurementLogs',
+  },
+  photos: {
+    title: 'Log Photo',
+    description: 'Add a new progress photo.',
+    icon: <Camera className="h-6 w-6" />,
+    collectionName: 'photoLogs',
+  },
+};
+
+type LogFormProps = {
+  logType: keyof typeof logTypeDetails;
+};
+
+export function LogForm({ logType }: LogFormProps) {
+  const [isPending, startTransition] = useTransition();
+  const { firestore, user } = useFirebase();
+  const { toast } = useToast();
+  const router = useRouter();
+  const [photoPreview, setPhotoPreview] = useState<string | null>(null);
+
+  const formSchema = getLogSchema(logType);
+  type FormSchemaType = z.infer<typeof formSchema>;
+
+  const form = useForm<FormSchemaType>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      date: new Date(),
+    },
+  });
+
+  const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setPhotoPreview(reader.result as string);
+        form.setValue('photo', reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const onSubmit = (values: FormSchemaType) => {
+    startTransition(async () => {
+      if (!user) {
+        toast({
+          variant: 'destructive',
+          title: 'Not Authenticated',
+          description: 'You must be logged in to add a log.',
+        });
+        return;
+      }
+      
+      let dataToSave: any = {
+        ...values,
+        date: Timestamp.fromDate(values.date),
+        createdAt: serverTimestamp(),
+      };
+
+      try {
+        if (logType === 'photos' && values.photo) {
+          const storage = getStorage();
+          const photoRef = ref(storage, `users/${user.uid}/photos/${new Date().getTime()}`);
+          const uploadResult = await uploadString(photoRef, values.photo, 'data_url');
+          const photoUrl = await getDownloadURL(uploadResult.ref);
+          dataToSave.photoUrl = photoUrl;
+          delete dataToSave.photo;
+        }
+
+        const collectionRef = collection(
+          firestore,
+          'users',
+          user.uid,
+          logTypeDetails[logType].collectionName
+        );
+        await addDoc(collectionRef, dataToSave);
+        toast({
+          title: 'Log Added',
+          description: 'Your entry has been saved successfully.',
+        });
+        router.push('/');
+      } catch (error: any) {
+        toast({
+          variant: 'destructive',
+          title: 'Error',
+          description: error.message,
+        });
+      }
+    });
+  };
+
+  const details = logTypeDetails[logType];
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          {details.icon}
+          {details.title}
+        </CardTitle>
+        <CardDescription>{details.description}</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            <FormField
+              control={form.control}
+              name="date"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Date</FormLabel>
+                  <FormControl>
+                    <DatePickerWithMonth
+                      date={field.value}
+                      setDate={field.onChange}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            {logType === 'weight' && (
+              <FormField
+                control={form.control}
+                name="weight"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Weight (lbs)</FormLabel>
+                    <FormControl>
+                      <Input type="number" step="0.1" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            )}
+            {logType === 'protein' && (
+              <FormField
+                control={form.control}
+                name="protein"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Protein (grams)</FormLabel>
+                    <FormControl>
+                      <Input type="number" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            )}
+            {logType === 'calories' && (
+              <FormField
+                control={form.control}
+                name="calories"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Calories</FormLabel>
+                    <FormControl>
+                      <Input type="number" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            )}
+            {logType === 'measurements' && (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <FormField
+                  control={form.control}
+                  name="neck"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Neck (in)</FormLabel>
+                      <FormControl>
+                        <Input type="number" step="0.1" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="waist"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Waist (in)</FormLabel>
+                      <FormControl>
+                        <Input type="number" step="0.1" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="hips"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Hips (in)</FormLabel>
+                      <FormControl>
+                        <Input type="number" step="0.1" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            )}
+            {logType === 'photos' && (
+              <>
+                <FormField
+                  control={form.control}
+                  name="photo"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Photo</FormLabel>
+                      <FormControl>
+                        <div className="flex items-center justify-center w-full">
+                            <label htmlFor="dropzone-file" className="flex flex-col items-center justify-center w-full h-64 border-2 border-dashed rounded-lg cursor-pointer bg-card hover:bg-secondary">
+                                <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                                    {photoPreview ? (
+                                        <img src={photoPreview} alt="Preview" className="object-cover h-48 w-auto rounded-md"/>
+                                    ) : (
+                                        <>
+                                            <Upload className="w-8 h-8 mb-4 text-muted-foreground"/>
+                                            <p className="mb-2 text-sm text-muted-foreground"><span className="font-semibold">Click to upload</span> or drag and drop</p>
+                                            <p className="text-xs text-muted-foreground">PNG, JPG or GIF (MAX. 800x400px)</p>
+                                        </>
+                                    )}
+                                </div>
+                                <Input id="dropzone-file" type="file" className="hidden" accept="image/*" onChange={handlePhotoChange} />
+                            </label>
+                        </div>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                 <FormField
+                  control={form.control}
+                  name="notes"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Notes</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Optional notes..." {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </>
+            )}
+            <Button type="submit" className="w-full" disabled={isPending}>
+              {isPending ? 'Saving...' : 'Save Entry'}
+            </Button>
+          </form>
+        </Form>
+      </CardContent>
+    </Card>
+  );
+}

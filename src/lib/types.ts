@@ -1,34 +1,41 @@
-export type MedicationLog = {
-  id: string;
-  type: 'medication';
-  date: Date;
-  medication: string;
-  dosage: string;
+import { Timestamp } from "firebase/firestore";
+
+export type WeightLog = {
+  id?: string;
+  date: Timestamp;
+  weight: number;
 };
 
-export type SymptomLog = {
-  id: string;
-  type: 'symptom';
-  date: Date;
-  symptom: string;
-  severity: number;
-  notes: string;
+export type ProteinLog = {
+  id?: string;
+  date: Timestamp;
+  protein: number;
 };
 
-export type DietLog = {
-  id: string;
-  type: 'diet';
-  date: Date;
-  meal: string;
-  waterIntake: number; // in ml
+export type CalorieLog = {
+  id?: string;
+  date: Timestamp;
+  calories: number;
 };
 
-export type ExerciseLog = {
-  id: string;
-  type: 'exercise';
-  date: Date;
-  activity: string;
-  duration: number; // in minutes
+export type MeasurementLog = {
+  id?: string;
+  date: Timestamp;
+  neck: number;
+  waist: number;
+  hips: number;
 };
 
-export type ActivityLog = MedicationLog | SymptomLog | DietLog | ExerciseLog;
+export type PhotoLog = {
+  id?: string;
+  date: Timestamp;
+  photoUrl: string;
+  notes?: string;
+};
+
+export type ActivityLog = {
+  id: string;
+  type: 'weight' | 'protein' | 'calories' | 'measurements' | 'photos';
+  date: Date;
+  details: string;
+};
