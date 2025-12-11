@@ -1,0 +1,484 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the GLP-1 Companion app.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User entity."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the user.",
+          "format": "email"
+        },
+        "firstName": {
+          "type": "string",
+          "description": "First name of the user."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "Last name of the user."
+        },
+        "dateJoined": {
+          "type": "string",
+          "description": "Date the user joined the application.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "firstName",
+        "lastName",
+        "dateJoined"
+      ]
+    },
+    "MedicationLog": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "MedicationLog",
+      "type": "object",
+      "description": "Represents a log entry for medication doses.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the MedicationLog entry."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N MedicationLog)"
+        },
+        "date": {
+          "type": "string",
+          "description": "Date of the medication dose.",
+          "format": "date-time"
+        },
+        "dosage": {
+          "type": "number",
+          "description": "Dosage of the medication."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Additional notes about the medication dose."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "date",
+        "dosage"
+      ]
+    },
+    "SymptomLog": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "SymptomLog",
+      "type": "object",
+      "description": "Represents a log entry for experienced symptoms.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the SymptomLog entry."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N SymptomLog)"
+        },
+        "date": {
+          "type": "string",
+          "description": "Date the symptom was experienced.",
+          "format": "date-time"
+        },
+        "symptom": {
+          "type": "string",
+          "description": "Name of the symptom."
+        },
+        "severity": {
+          "type": "number",
+          "description": "Severity level of the symptom."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Additional notes about the symptom."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "date",
+        "symptom",
+        "severity"
+      ]
+    },
+    "DietLog": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "DietLog",
+      "type": "object",
+      "description": "Represents a log entry for diet and water intake.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the DietLog entry."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N DietLog)"
+        },
+        "date": {
+          "type": "string",
+          "description": "Date of the diet log.",
+          "format": "date-time"
+        },
+        "meals": {
+          "type": "string",
+          "description": "Description of the meals consumed."
+        },
+        "waterIntakeOz": {
+          "type": "number",
+          "description": "Water intake in ounces."
+        },
+        "calories": {
+          "type": "number",
+          "description": "Calorie count for that day."
+        },
+        "protein": {
+          "type": "number",
+          "description": "Protein count for that day."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "date",
+        "meals",
+        "waterIntakeOz",
+        "calories",
+        "protein"
+      ]
+    },
+    "ExerciseLog": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ExerciseLog",
+      "type": "object",
+      "description": "Represents a log entry for exercise activities.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ExerciseLog entry."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N ExerciseLog)"
+        },
+        "date": {
+          "type": "string",
+          "description": "Date of the exercise log.",
+          "format": "date-time"
+        },
+        "activity": {
+          "type": "string",
+          "description": "Description of the exercise activity."
+        },
+        "durationMinutes": {
+          "type": "number",
+          "description": "Duration of the exercise in minutes."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Additional notes about the exercise activity."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "date",
+        "activity",
+        "durationMinutes"
+      ]
+    },
+    "WeightLog": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "WeightLog",
+      "type": "object",
+      "description": "Represents a log entry for user weight.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the WeightLog entry."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N WeightLog)"
+        },
+        "date": {
+          "type": "string",
+          "description": "Date of the weight measurement.",
+          "format": "date-time"
+        },
+        "weightLbs": {
+          "type": "number",
+          "description": "Weight in pounds."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Any notes associated with the weight."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "date",
+        "weightLbs"
+      ]
+    },
+    "MeasurementLog": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "MeasurementLog",
+      "type": "object",
+      "description": "Represents a log entry for body measurements.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the MeasurementLog entry."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N MeasurementLog)"
+        },
+        "date": {
+          "type": "string",
+          "description": "Date of the measurements.",
+          "format": "date-time"
+        },
+        "neckInches": {
+          "type": "number",
+          "description": "Measurement of the neck in inches."
+        },
+        "waistInches": {
+          "type": "number",
+          "description": "Measurement of the waist in inches."
+        },
+        "hipsInches": {
+          "type": "number",
+          "description": "Measurement of the hips in inches."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Additional notes about the measurements."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "date",
+        "neckInches",
+        "waistInches",
+        "hipsInches"
+      ]
+    },
+    "PhotoLog": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PhotoLog",
+      "type": "object",
+      "description": "Represents a log entry for photos.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the PhotoLog entry."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N PhotoLog)"
+        },
+        "date": {
+          "type": "string",
+          "description": "Date of the photo.",
+          "format": "date-time"
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "URL of the photo."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Additional notes about the photo."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "date",
+        "photoUrl"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles. Each user document is uniquely identified by their userId. This path enforces strict ownership; only the authenticated user can access their own profile.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/medicationLogs/{medicationLogId}",
+        "definition": {
+          "entityName": "MedicationLog",
+          "schema": {
+            "$ref": "#/backend/entities/MedicationLog"
+          },
+          "description": "Stores medication log entries for each user. Path-based ownership ensures only the authenticated user can access their own medication logs.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "medicationLogId",
+              "description": "The unique identifier for the medication log entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/symptomLogs/{symptomLogId}",
+        "definition": {
+          "entityName": "SymptomLog",
+          "schema": {
+            "$ref": "#/backend/entities/SymptomLog"
+          },
+          "description": "Stores symptom log entries for each user. Path-based ownership ensures only the authenticated user can access their own symptom logs.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "symptomLogId",
+              "description": "The unique identifier for the symptom log entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/dietLogs/{dietLogId}",
+        "definition": {
+          "entityName": "DietLog",
+          "schema": {
+            "$ref": "#/backend/entities/DietLog"
+          },
+          "description": "Stores diet log entries for each user. Path-based ownership ensures only the authenticated user can access their own diet logs.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "dietLogId",
+              "description": "The unique identifier for the diet log entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/exerciseLogs/{exerciseLogId}",
+        "definition": {
+          "entityName": "ExerciseLog",
+          "schema": {
+            "$ref": "#/backend/entities/ExerciseLog"
+          },
+          "description": "Stores exercise log entries for each user. Path-based ownership ensures only the authenticated user can access their own exercise logs.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "exerciseLogId",
+              "description": "The unique identifier for the exercise log entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/weightLogs/{weightLogId}",
+        "definition": {
+          "entityName": "WeightLog",
+          "schema": {
+            "$ref": "#/backend/entities/WeightLog"
+          },
+          "description": "Stores weight log entries for each user. Path-based ownership ensures only the authenticated user can access their own weight logs.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "weightLogId",
+              "description": "The unique identifier for the weight log entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/measurementLogs/{measurementLogId}",
+        "definition": {
+          "entityName": "MeasurementLog",
+          "schema": {
+            "$ref": "#/backend/entities/MeasurementLog"
+          },
+          "description": "Stores measurement log entries for each user. Path-based ownership ensures only the authenticated user can access their own measurement logs.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "measurementLogId",
+              "description": "The unique identifier for the measurement log entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/photoLogs/{photoLogId}",
+        "definition": {
+          "entityName": "PhotoLog",
+          "schema": {
+            "$ref": "#/backend/entities/PhotoLog"
+          },
+          "description": "Stores photo log entries for each user. Path-based ownership ensures only the authenticated user can access their own photo logs.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "photoLogId",
+              "description": "The unique identifier for the photo log entry."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to ensure secure and scalable data management for the GLP-1 Companion application, adhering to the principles of Authorization Independence, Clarity of Intent, DBAC, and QAPs. It leverages denormalization and structural segregation to optimize security rules and data integrity.\n\n1.  **User Data:** User data is stored under `/users/{userId}`. This path-based ownership model provides simple and secure access control, ensuring only the authenticated user can access their own data.\n\n2.  **Log Data (MedicationLog, SymptomLog, DietLog, ExerciseLog, WeightLog, MeasurementLog, PhotoLog):** Each type of log is stored in a subcollection under the user's document (e.g., `/users/{userId}/medicationLogs/{medicationLogId}`). This hierarchical structure reinforces ownership and simplifies security rules, as all documents within these subcollections are owned by the parent user.\n\n**Authorization Independence:** Authorization Independence is achieved by using path-based ownership. Each log entry inherently belongs to the user identified in the path (`/users/{userId}`). This eliminates the need for `get()` calls in security rules to verify ownership, as the path itself establishes the authorization context. No denormalization is required for authorization since each log is a child of the `/users/{userId}` document.\n\n**QAPs (Rules are not Filters):** The structure supports secure `list` operations because of the path-based ownership model. Rules can easily check `request.auth.uid == userId` within the `/users/{userId}` collection to ensure users can only list their own log entries. Segregation is also in play here as each log type has its own subcollection. Thus enabling specific rules for specific datatypes."
+  }
+}

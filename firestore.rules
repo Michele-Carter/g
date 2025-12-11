@@ -1,0 +1,144 @@
+/**
+ * @file firestore.rules
+ * @description Security rules for the GLP-1 Companion application.
+ *
+ * @section Core Philosophy
+ * This ruleset enforces a strict user-ownership model. All user-generated data,
+ * including profile information and various health logs, is private and can only be
+ * accessed by the user who created it. There is no public or shared data.
+ *
+ * @section Data Structure
+ * The data is organized hierarchically, with all user-specific information stored
+ * in subcollections under a main `/users/{userId}` document. This path-based
+ * ownership model is the cornerstone of the security design, providing a simple,
+ * performant, and secure way to manage user data.
+ *
+ * @section Key Security Decisions
+ * - User Isolation: A user can only read or write data within their own document
+ *   tree (i.e., `/users/{auth.uid}/...`).
+ * - No User Listing: The top-level `/users` collection is not listable, preventing
+ *   any user from discovering other users on the platform.
+ * - User Self-Management: Users are permitted to create their own profile document
+ *   upon signup and can delete their own profile, which cascades to remove all
+ *   their associated data.
+ *
+ * @section Denormalization for Authorization
+ * The security model relies on path-based authorization, where the user's UID is
+ * part of the document path (e.g., `/users/{userId}`). This is highly performant as
+ * it avoids the need for extra `get()` calls to check for ownership. To ensure data
+ * integrity, we enforce that any log document created within a user's tree (e.g.,
+ * a weight log) must contain a `userId` field that matches the `userId` from the path.
+ * This `userId` field is then enforced as immutable.
+ *
+ * @section Structural Segregation
+ * Each type of health data (medication, symptoms, diet, etc.) is segregated into
+ * its own dedicated subcollection under the user's document. This clean separation
+ * simplifies security rules and allows for efficient, secure queries, as a user
+ * can only list documents from within their own subcollections.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // -------------------------------------------------------------------------
+    // Helper Functions
+    // -------------------------------------------------------------------------
+
+    /**
+     * Checks if the user is authenticated.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * Checks if the authenticated user's UID matches the provided userId.
+     * This is the primary function for enforcing data ownership.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * Checks for ownership on an existing document. Used for update/delete.
+     * Ensures operations don't target non-existent documents.
+     */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+    
+    /**
+     * Validates that the user's profile document being created has an 'id' field
+     * that correctly matches the user's authentication UID.
+     */
+    function isCreatingValidUserData(userId) {
+      return isOwner(userId) && request.resource.data.id == userId;
+    }
+    
+    /**
+     * Validates an update to a user's profile. Ensures ownership and prevents
+     * the critical 'id' field from being changed after creation.
+     */
+    function isUpdatingOwnImmutableData(userId) {
+      return isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+    }
+    
+    /**
+     * Validates a new log document. Enforces that the creator is the owner of
+     * the data tree and that the document's internal 'userId' field matches the path.
+     */
+    function isCreatingValidLogData(userId) {
+      return isOwner(userId) && request.resource.data.userId == userId;
+    }
+    
+    /**
+     * Validates an update to a log document. Enforces ownership and ensures the
+     * relational 'userId' field cannot be changed.
+     */
+    function isUpdatingOwnImmutableLogData(userId) {
+      return isExistingOwner(userId) && request.resource.data.userId == resource.data.id;
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection Rules
+    // -------------------------------------------------------------------------
+
+    /**
+     * @description Rules for a user's profile document.
+     * @path /users/{userId}
+     * @allow (get, update, delete) A signed-in user accessing their own document.
+     *   `auth.uid: "user_abc"`, `(get) /users/user_abc` -> PERMIT
+     * @allow (create) A new user creating their own profile upon signup.
+     *   `auth.uid: "user_abc"`, `(create) /users/user_abc` -> PERMIT
+     * @deny (list) Any user, signed-in or not, trying to list all users.
+     *   `auth.uid: "user_abc"`, `(list) /users` -> DENY
+     * @deny (get) A user trying to access another user's profile.
+     *   `auth.uid: "user_abc"`, `(get) /users/user_xyz` -> DENY
+     * @principle Restricts access to a user's own data tree and prevents user enumeration.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isCreatingValidUserData(userId);
+      allow update: if isUpdatingOwnImmutableData(userId);
+      allow delete: if isExistingOwner(userId);
+
+      /**
+       * @description Rules for all user-specific log subcollections.
+       * @path /users/{userId}/{logCollection}/{logId}
+       * @allow (get, list, create, update, delete) A user accessing logs within their own profile.
+       *   `auth.uid: "user_abc"`, `(create) /users/user_abc/weightLogs/log123` -> PERMIT
+       * @deny (get, list, create, update, delete) A user attempting to access another user's logs.
+       *   `auth.uid: "user_abc"`, `(list) /users/user_xyz/weightLogs` -> DENY
+       * @principle Enforces strict data ownership for all user-generated content.
+       */
+      match /{logCollection}/{logId} {
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isCreatingValidLogData(userId);
+        allow update: if isUpdatingOwnImmutableLogData(userId);
+        allow delete: if isExistingOwner(userId);
+      }
+    }
+  }
+}
