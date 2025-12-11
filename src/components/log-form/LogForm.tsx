@@ -38,7 +38,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { useState, useTransition } from 'react';
+import { useState, useTransition, useEffect } from 'react';
 import { getStorage, ref, uploadString, getDownloadURL } from 'firebase/storage';
 
 const getLogSchema = (logType: string) => {
@@ -127,8 +127,19 @@ export function LogForm({ logType }: LogFormProps) {
     resolver: zodResolver(formSchema),
     defaultValues: {
       date: new Date(),
-    },
+      ...(['weight', 'protein', 'calories', 'neck', 'waist', 'hips'].reduce((acc, key) => {
+        if(formSchema.shape[key as keyof FormSchemaType]) {
+          (acc as any)[key] = '';
+        }
+        return acc;
+      }, {}))
+    }
   });
+
+  // Set the date value on the client side to avoid hydration mismatch
+  useEffect(() => {
+    form.setValue('date', new Date());
+  }, [form]);
 
   const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -157,6 +168,7 @@ export function LogForm({ logType }: LogFormProps) {
         ...values,
         date: Timestamp.fromDate(values.date),
         createdAt: serverTimestamp(),
+        userId: user.uid,
       };
 
       try {
@@ -175,7 +187,9 @@ export function LogForm({ logType }: LogFormProps) {
           user.uid,
           logTypeDetails[logType].collectionName
         );
-        await addDoc(collectionRef, dataToSave);
+        addDoc(collectionRef, dataToSave).catch(error => {
+          console.error("Error adding document: ", error)
+        });
         toast({
           title: 'Log Added',
           description: 'Your entry has been saved successfully.',
