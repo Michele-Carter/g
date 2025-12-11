@@ -84,4 +84,15 @@
   body {
     @apply bg-background text-foreground;
   }
+  .rdp {
+    --rdp-cell-size: 40px;
+    --rdp-caption-font-size: 18px;
+    --rdp-background-color: hsl(var(--card));
+    --rdp-color: hsl(var(--card-foreground));
+    --rdp-accent-color: hsl(var(--primary));
+    --rdp-accent-color-dark: hsl(var(--primary));
+    --rdp-outline: 2px solid hsl(var(--ring));
+    --rdp-outline-selected: 3px solid hsl(var(--primary));
+    --rdp-selected-color: hsl(var(--primary-foreground));
+  }
 }

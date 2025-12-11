@@ -47,10 +47,10 @@ export function DatePickerWithMonth({
             setDate(d);
             setOpen(false);
           }}
-          initialFocus
           captionLayout="dropdown-buttons"
           fromYear={2020}
           toYear={new Date().getFullYear() + 5}
+          initialFocus
         />
       </PopoverContent>
     </Popover>
