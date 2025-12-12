@@ -80,9 +80,11 @@ export function ShotLogHistory() {
                 <TableRow key={log.id}>
                   <TableCell>{format(log.date.toDate(), 'PPP')}</TableCell>
                   <TableCell>{log.dose}</TableCell>
-                  <TableCell className="text-right space-x-2">
-                    <EditShotLogDialog log={log} />
-                    <DeleteShotLogDialog log={log} />
+                  <TableCell className="text-right">
+                    <div className="flex items-center justify-end">
+                      <EditShotLogDialog log={log} />
+                      <DeleteShotLogDialog log={log} />
+                    </div>
                   </TableCell>
                 </TableRow>
               ))}
