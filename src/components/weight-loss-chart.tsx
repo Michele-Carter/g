@@ -22,14 +22,9 @@ import {
   ChartTooltipContent,
 } from '@/components/ui/chart';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid } from 'recharts';
-import { PlusCircle, Scale } from 'lucide-react';
+import { Scale } from 'lucide-react';
 import { AddLogDialog } from './add-log-dialog';
-
-type WeightLog = {
-  id: string;
-  date: Timestamp;
-  weight: number;
-};
+import type { WeightLog } from '@/lib/types';
 
 const chartConfig = {
   weight: {
@@ -106,6 +101,12 @@ export function WeightLossChart() {
                   right: 12,
                 }}
               >
+                <defs>
+                  <linearGradient id="colorWeight" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.8}/>
+                    <stop offset="95%" stopColor="hsl(var(--accent))" stopOpacity={0.8}/>
+                  </linearGradient>
+                </defs>
                 <CartesianGrid vertical={false} />
                 <XAxis
                   dataKey="date"
@@ -120,6 +121,7 @@ export function WeightLossChart() {
                   axisLine={false}
                   tickMargin={8}
                   tickCount={3}
+                  width={30}
                 />
                 <ChartTooltip
                   cursor={false}
@@ -128,13 +130,14 @@ export function WeightLossChart() {
                 <Line
                   dataKey="weight"
                   type="natural"
-                  stroke="var(--color-weight)"
-                  strokeWidth={2}
+                  stroke="url(#colorWeight)"
+                  strokeWidth={3}
                   dot={{
-                    fill: 'var(--color-weight)',
+                    r: 0,
                   }}
                   activeDot={{
                     r: 6,
+                    fill: 'hsl(var(--primary))'
                   }}
                 />
               </LineChart>
