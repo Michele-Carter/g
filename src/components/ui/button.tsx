@@ -55,7 +55,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             className="absolute -inset-0.5"
             style={{
               backgroundImage:
-                "conic-gradient(from 180deg at 50% 50%, hsl(var(--chart-1)) 0deg, hsl(var(--chart-2)) 90deg, hsl(var(--chart-3)) 180deg, hsl(var(--chart-4)) 270deg, hsl(var(--chart-1)) 360deg)",
+                "linear-gradient(to right, hsl(var(--chart-1)) 20%, hsl(var(--chart-2)) 45%, hsl(var(--chart-3)) 75%, hsl(var(--chart-4)) 100%)",
             }}
           />
           <span className="absolute inset-0 bg-background/80" />
