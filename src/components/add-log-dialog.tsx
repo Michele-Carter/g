@@ -29,7 +29,6 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { DatePickerWithMonth } from '@/components/ui/date-picker-with-month';
 import { useToast } from '@/hooks/use-toast';
 import {
   Scale,
@@ -39,9 +38,14 @@ import {
   Camera,
   Syringe,
   PlusCircle,
+  Calendar as CalendarIcon,
 } from 'lucide-react';
 import { useState, useTransition, useEffect } from 'react';
 import { getStorage, ref, uploadString, getDownloadURL } from 'firebase/storage';
+import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
+import { cn } from '@/lib/utils';
+import { format } from 'date-fns';
+import { Calendar } from './ui/calendar';
 
 const getLogSchema = (logType: string) => {
   switch (logType) {
@@ -101,6 +105,7 @@ type AddLogDialogProps = {
 
 export function AddLogDialog({ logType }: AddLogDialogProps) {
   const [open, setOpen] = useState(false);
+  const [calendarOpen, setCalendarOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
   const { firestore, user } = useFirebase();
   const { toast } = useToast();
@@ -192,12 +197,39 @@ export function AddLogDialog({ logType }: AddLogDialogProps) {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Date</FormLabel>
-                  <FormControl>
-                    <DatePickerWithMonth
-                      date={field.value}
-                      setDate={field.onChange}
-                    />
-                  </FormControl>
+                  <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
+                    <PopoverTrigger asChild>
+                      <FormControl>
+                        <Button
+                          variant={'outline'}
+                          className={cn(
+                            'w-full justify-start text-left font-normal',
+                            !field.value && 'text-muted-foreground'
+                          )}
+                        >
+                          <CalendarIcon className="mr-2 h-4 w-4" />
+                          {field.value ? format(field.value, 'PPP') : <span>Pick a date</span>}
+                        </Button>
+                      </FormControl>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                      <Calendar
+                        mode="single"
+                        selected={field.value}
+                        onSelect={(date) => {
+                          field.onChange(date);
+                          setCalendarOpen(false);
+                        }}
+                        disabled={(date) =>
+                          date > new Date() || date < new Date('1900-01-01')
+                        }
+                        captionLayout="dropdown-nav"
+                        fromYear={2020}
+                        toYear={2030}
+                        initialFocus
+                      />
+                    </PopoverContent>
+                  </Popover>
                   <FormMessage />
                 </FormItem>
               )}
