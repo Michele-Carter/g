@@ -14,7 +14,7 @@ function HomePage() {
         <div className="flex flex-col gap-6 h-full">
           <WeightLossChart />
         </div>
-        <div className="flex flex-col gap-6 h-full">
+        <div className="grid grid-cols-2 md:flex md:flex-col gap-6 h-full">
           <TotalWeightLost />
           <TotalShots />
         </div>
