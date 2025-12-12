@@ -118,12 +118,12 @@ export function MeasurementSummaryWidgets() {
                             {currentMeasurements[key]?.toFixed(1)} <span className="text-xs font-medium text-muted-foreground">in</span>
                             {change && change.diff > 0 && (
                                 <span className="text-xs font-medium text-green-400 ml-2">
-                                    (-{change.percentage.toFixed(1)}%)
+                                    (-{change.diff.toFixed(1)} in)
                                 </span>
                             )}
                              {change && change.diff < 0 && (
                                 <span className="text-xs font-medium text-red-400 ml-2">
-                                    (+{Math.abs(change.percentage).toFixed(1)}%)
+                                    (+{Math.abs(change.diff).toFixed(1)} in)
                                 </span>
                             )}
                         </p>
