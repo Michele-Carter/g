@@ -4,8 +4,9 @@ import { ProteinLogHistory } from '@/components/log-history/ProteinLogHistory';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Beef } from 'lucide-react';
 import { ProteinIntakeProgress } from '@/components/ProteinIntakeProgress';
+import { withAuth } from '@/components/withAuth';
 
-export default function LogProteinPage() {
+function LogProteinPage() {
   return (
     <div className="space-y-6">
       <ProteinIntakeProgress />
@@ -24,3 +25,5 @@ export default function LogProteinPage() {
     </div>
   );
 }
+
+export default withAuth(LogProteinPage);

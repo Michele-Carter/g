@@ -1,36 +1,10 @@
 'use client';
 
-import { useFirebase } from '@/firebase';
-import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
 import { WeightLossChart } from '@/components/weight-loss-chart';
 import { TotalWeightLost, TotalShots } from '@/components/dashboard-widgets';
+import { withAuth } from '@/components/withAuth';
 
-export default function Home() {
-  const { user, isUserLoading } = useFirebase();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (!isUserLoading && !user) {
-      router.push('/login');
-    }
-  }, [user, isUserLoading, router]);
-
-  if (isUserLoading) {
-    return (
-      <div className="flex items-center justify-center h-screen">
-        <div className="text-center">
-          <p className="text-lg font-semibold">Loading your dashboard...</p>
-          <p className="text-muted-foreground">Please wait a moment.</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!user) {
-    return null;
-  }
-
+function HomePage() {
   return (
     <div className="container mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
       <WeightLossChart />
@@ -41,3 +15,5 @@ export default function Home() {
     </div>
   );
 }
+
+export default withAuth(HomePage);

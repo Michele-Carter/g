@@ -3,8 +3,9 @@ import { LogForm } from '@/components/log-form/LogForm';
 import { MeasurementSummaryWidgets } from '@/components/MeasurementSummaryWidgets';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PersonStanding } from 'lucide-react';
+import { withAuth } from '@/components/withAuth';
 
-export default function LogMeasurementsPage() {
+function LogMeasurementsPage() {
   return (
     <div className="space-y-6">
       <MeasurementSummaryWidgets />
@@ -22,3 +23,5 @@ export default function LogMeasurementsPage() {
     </div>
   );
 }
+
+export default withAuth(LogMeasurementsPage);

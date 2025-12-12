@@ -4,8 +4,9 @@ import { WaterLogHistory } from '@/components/log-history/WaterLogHistory';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { GlassWater } from 'lucide-react';
 import { WaterIntakeProgress } from '@/components/WaterIntakeProgress';
+import { withAuth } from '@/components/withAuth';
 
-export default function LogWaterPage() {
+function LogWaterPage() {
   return (
     <div className="space-y-6">
       <WaterIntakeProgress />
@@ -24,3 +25,5 @@ export default function LogWaterPage() {
     </div>
   );
 }
+
+export default withAuth(LogWaterPage);

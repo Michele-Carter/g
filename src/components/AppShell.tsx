@@ -62,6 +62,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return <>{children}</>;
   }
 
+  const handleLogout = async () => {
+    await auth.signOut();
+    router.push('/login');
+  };
+
   const handleDeleteAccount = async () => {
     if (!user) return;
 
@@ -198,7 +203,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <DropdownMenuContent className="w-56 mb-2">
                 <DropdownMenuLabel>{user.displayName}</DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => auth.signOut()}>
+                <DropdownMenuItem onClick={handleLogout}>
                   <LogOut className="mr-2 h-4 w-4" />
                   <span>Log out</span>
                 </DropdownMenuItem>

@@ -4,8 +4,9 @@ import { WeightLogHistory } from '@/components/log-history/WeightLogHistory';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Scale } from 'lucide-react';
 import { WeightSummaryWidgets } from '@/components/WeightSummaryWidgets';
+import { withAuth } from '@/components/withAuth';
 
-export default function LogWeightPage() {
+function LogWeightPage() {
   return (
     <div className="space-y-6">
       <WeightSummaryWidgets />
@@ -24,3 +25,5 @@ export default function LogWeightPage() {
     </div>
   );
 }
+
+export default withAuth(LogWeightPage);

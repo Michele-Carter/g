@@ -4,8 +4,9 @@ import { ShotLogHistory } from '@/components/log-history/ShotLogHistory';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Syringe } from 'lucide-react';
 import { ShotDoseSummary } from '@/components/ShotDoseSummary';
+import { withAuth } from '@/components/withAuth';
 
-export default function LogShotsPage() {
+function LogShotsPage() {
   return (
     <div className="space-y-6">
       <ShotDoseSummary />
@@ -24,3 +25,5 @@ export default function LogShotsPage() {
     </div>
   );
 }
+
+export default withAuth(LogShotsPage);
