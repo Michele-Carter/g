@@ -5,7 +5,6 @@ import { useFirebase, useCollection, useMemoFirebase } from '@/firebase';
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
@@ -58,9 +57,6 @@ export function CalorieIntakeProgress({ showAddButton = false }: { showAddButton
             <Flame className="h-5 w-5 text-primary" />
             Today's Calories
           </CardTitle>
-          <CardDescription>
-            Goal: {DAILY_GOAL_CALORIES.toLocaleString()}
-          </CardDescription>
         </div>
         {showAddButton && <AddLogDialog logType="calories" />}
       </CardHeader>

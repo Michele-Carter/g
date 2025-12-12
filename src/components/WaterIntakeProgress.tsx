@@ -5,7 +5,6 @@ import { useFirebase, useCollection, useMemoFirebase } from '@/firebase';
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
@@ -58,9 +57,6 @@ export function WaterIntakeProgress({ showAddButton = false }: { showAddButton?:
             <GlassWater className="h-5 w-5 text-primary" />
             Today's Water
           </CardTitle>
-          <CardDescription>
-            Goal: {DAILY_GOAL_ML / 1000}L
-          </CardDescription>
         </div>
         {showAddButton && <AddLogDialog logType="water" />}
       </CardHeader>

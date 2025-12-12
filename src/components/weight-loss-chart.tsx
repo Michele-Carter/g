@@ -11,7 +11,6 @@ import { useFirebase, useCollection, useMemoFirebase } from '@/firebase';
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
@@ -60,12 +59,9 @@ export function WeightLossChart() {
     <Card className="flex flex-col h-full">
       <CardHeader>
         <div className="space-y-1.5">
-          <CardTitle className="flex items-center gap-2">
+          <CardTitle className="flex items-center gap-2 text-lg">
             <Scale className="h-6 w-6 text-primary" /> Weight Progress
           </CardTitle>
-          <CardDescription>
-            Here is a visual representation of your weight over time.
-          </CardDescription>
         </div>
       </CardHeader>
       <CardContent className="flex-grow flex items-center justify-center">

@@ -5,7 +5,6 @@ import { useFirebase, useCollection, useMemoFirebase } from '@/firebase';
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
@@ -42,13 +41,10 @@ export function TotalWeightLost() {
     <Card className="flex flex-col flex-grow">
       <CardHeader className="flex flex-row items-center justify-between">
         <div className="space-y-1.5">
-          <CardTitle className="flex items-center gap-2">
+          <CardTitle className="flex items-center gap-2 text-lg">
             <TrendingDown className="h-6 w-6 text-primary" />
             Total Weight Lost
           </CardTitle>
-          <CardDescription>
-            Difference from your starting weight.
-          </CardDescription>
         </div>
       </CardHeader>
       <CardContent>
@@ -117,13 +113,10 @@ export function TotalShots() {
     <Card className="flex flex-col flex-grow">
       <CardHeader className="flex flex-row items-center justify-between">
         <div className="space-y-1.5">
-          <CardTitle className="flex items-center gap-2">
+          <CardTitle className="flex items-center gap-2 text-lg">
             <Syringe className="h-6 w-6 text-primary" />
             Total Shots
           </CardTitle>
-          <CardDescription>
-            Total number of shots you've logged.
-          </CardDescription>
         </div>
       </CardHeader>
       <CardContent className="flex flex-col justify-end flex-grow">
