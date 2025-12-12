@@ -71,7 +71,7 @@ export function ProteinLogHistory() {
             <TableHeader>
               <TableRow>
                 <TableHead>Date</TableHead>
-                <TableHead>Protein (g)</TableHead>
+                <TableHead className="text-center">Protein (g)</TableHead>
                 <TableHead className="text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
@@ -79,10 +79,12 @@ export function ProteinLogHistory() {
               {sortedLogs.map((log) => (
                 <TableRow key={log.id}>
                   <TableCell>{format(log.date.toDate(), 'PPP')}</TableCell>
-                  <TableCell>{log.protein.toLocaleString()}</TableCell>
-                  <TableCell className="text-right space-x-2">
-                    <EditProteinLogDialog log={log} />
-                    <DeleteProteinLogDialog log={log} />
+                  <TableCell className="text-center">{log.protein.toLocaleString()}</TableCell>
+                  <TableCell className="text-right">
+                    <div className="flex items-center justify-end">
+                      <EditProteinLogDialog log={log} />
+                      <DeleteProteinLogDialog log={log} />
+                    </div>
                   </TableCell>
                 </TableRow>
               ))}
