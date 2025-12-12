@@ -98,7 +98,7 @@
         "leftThigh": { "type": "number" },
         "rightThigh": { "type": "number" }
       },
-      "required": ["date", "chest", "waist", "hips", "upperArms", "leftThigh", "rightThigh"]
+      "required": ["date"]
     },
     "PhotoLog": {
       "title": "PhotoLog",

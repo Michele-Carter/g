@@ -67,12 +67,12 @@ const getLogSchema = (logType: string) => {
     case 'measurements':
       return z.object({
         date: z.date(),
-        chest: z.coerce.number().min(1, 'Chest measurement is required'),
-        waist: z.coerce.number().min(1, 'Waist measurement is required'),
-        hips: z.coerce.number().min(1, 'Hips measurement is required'),
-        upperArms: z.coerce.number().min(1, 'Upper Arms measurement is required'),
-        leftThigh: z.coerce.number().min(1, 'Left Thigh measurement is required'),
-        rightThigh: z.coerce.number().min(1, 'Right Thigh measurement is required'),
+        chest: z.coerce.number().optional(),
+        waist: z.coerce.number().optional(),
+        hips: z.coerce.number().optional(),
+        upperArms: z.coerce.number().optional(),
+        leftThigh: z.coerce.number().optional(),
+        rightThigh: z.coerce.number().optional(),
       });
     case 'photos':
       return z.object({
@@ -272,7 +272,7 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
             title: 'Log Added',
             description: 'Your entry has been saved successfully.',
           });
-          form.reset({ date: new Date(), ...(['weight', 'dose'].reduce((acc, key) => ({...acc, [key]: ''}), {})) } as any);
+          form.reset({ date: new Date(), ...(['weight', 'dose', 'chest', 'waist', 'hips', 'upperArms', 'leftThigh', 'rightThigh'].reduce((acc, key) => ({...acc, [key]: ''}), {})) } as any);
         }
 
 
