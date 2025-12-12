@@ -45,8 +45,8 @@ export function ShotDoseSummary() {
     if (shotLogs.length > 0) {
       const lastShotDate = shotLogs[0].date.toDate();
       const nextShotDate = addDays(lastShotDate, 7);
-      daysRemaining = differenceInDays(nextShotDate, new Date());
-      if (daysRemaining < 0) daysRemaining = 0;
+      const diff = differenceInDays(nextShotDate, new Date());
+      daysRemaining = diff < 0 ? diff : Math.max(0, diff);
     }
 
     return { doseSummary: summary, daysUntilNextShot: daysRemaining };
@@ -57,6 +57,27 @@ export function ShotDoseSummary() {
       .map(Number)
       .sort((a, b) => a - b);
   }, [doseSummary]);
+
+  const DueDateText = () => {
+    if (daysUntilNextShot === null) {
+      return 'N/A';
+    }
+    if (daysUntilNextShot === 0) {
+      return 'Today';
+    }
+    if (daysUntilNextShot < 0) {
+      const overdueDays = Math.abs(daysUntilNextShot);
+      return `Overdue by ${overdueDays} day${overdueDays !== 1 ? 's' : ''}`;
+    }
+    return `${daysUntilNextShot} day${daysUntilNextShot !== 1 ? 's' : ''}`;
+  };
+
+  const dueDateDescription = () => {
+    if (daysUntilNextShot === null) {
+      return 'Log your first shot to start tracking.';
+    }
+    return 'Shots are recommended every 7 days.';
+  };
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -95,19 +116,12 @@ export function ShotDoseSummary() {
       </Card>
       {isLoading ? (
          <Card><CardContent><p>Loading...</p></CardContent></Card>
-      ): daysUntilNextShot !== null ? (
+      ): (
         <InfoCard
             icon={<CalendarClock className="h-6 w-6 text-primary" />}
             title="Next Shot Due"
-            value={`${daysUntilNextShot} day${daysUntilNextShot !== 1 ? 's' : ''}`}
-            description="Shots are recommended every 7 days."
-        />
-      ) : (
-        <InfoCard
-            icon={<CalendarClock className="h-6 w-6 text-primary" />}
-            title="Next Shot Due"
-            value="N/A"
-            description="Log your first shot to start tracking."
+            value={<DueDateText />}
+            description={dueDateDescription()}
         />
       )}
     </div>

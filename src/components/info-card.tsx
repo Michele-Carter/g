@@ -11,7 +11,7 @@ import {
 type InfoCardProps = {
     icon: React.ReactNode;
     title: string;
-    value: string | number;
+    value: React.ReactNode;
     description?: string;
     className?: string;
 };
@@ -26,7 +26,7 @@ export function InfoCard({ icon, title, value, description, className }: InfoCar
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <p className="text-2xl font-bold tracking-tighter">{value}</p>
+        <div className="text-2xl font-bold tracking-tighter">{value}</div>
         {description && <CardDescription className="mt-1">{description}</CardDescription>}
       </CardContent>
     </Card>
