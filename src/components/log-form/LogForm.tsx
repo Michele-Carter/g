@@ -184,7 +184,7 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
         ...(logType === 'photos' ? { photo: null, notes: '' } : {}),
       };
       form.reset(defaultValues as any);
-  }, [logType, form, logToEdit, formSchema.shape]);
+  }, [logType, logToEdit, formSchema.shape]);
 
   const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
