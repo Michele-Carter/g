@@ -22,11 +22,6 @@ function Calendar({
   showOutsideDays = true,
   ...props
 }: CalendarProps) {
-  const handleSelect = (date: Date | undefined) => {
-    if (props.onSelect) {
-      props.onSelect(date);
-    }
-  };
   return (
     <DayPicker
       showOutsideDays={showOutsideDays}
@@ -105,7 +100,6 @@ function Calendar({
         },
       }}
       {...props}
-      onSelect={handleSelect}
     />
   )
 }
