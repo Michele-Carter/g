@@ -60,16 +60,24 @@ export function ShotDoseSummary() {
 
   const DueDateText = () => {
     if (daysUntilNextShot === null) {
-      return 'N/A';
+      return <>N/A</>;
     }
     if (daysUntilNextShot === 0) {
-      return 'Today';
+      return <span className="text-green-400">Today</span>;
     }
     if (daysUntilNextShot < 0) {
       const overdueDays = Math.abs(daysUntilNextShot);
-      return `Overdue by ${overdueDays} day${overdueDays !== 1 ? 's' : ''}`;
+      return (
+        <span className="text-green-400">
+          Overdue by {overdueDays} day{overdueDays !== 1 ? 's' : ''}
+        </span>
+      );
     }
-    return `${daysUntilNextShot} day${daysUntilNextShot !== 1 ? 's' : ''}`;
+    return (
+      <>
+        {daysUntilNextShot} day{daysUntilNextShot !== 1 ? 's' : ''}
+      </>
+    );
   };
 
   const dueDateDescription = () => {
@@ -83,7 +91,7 @@ export function ShotDoseSummary() {
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
       <Card className="lg:col-span-2">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-lg">
+          <CardTitle className="flex items-center gap-2">
             <Syringe className="h-5 w-5 text-primary" />
             Shot Dose Summary
           </CardTitle>
