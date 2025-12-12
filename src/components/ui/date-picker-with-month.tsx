@@ -47,7 +47,9 @@ export function DatePickerWithMonth({
             setDate(d);
             setOpen(false);
           }}
-          initialFocus
+          captionLayout="dropdown-nav"
+          fromYear={2020}
+          toYear={2030}
         />
       </PopoverContent>
     </Popover>
