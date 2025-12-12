@@ -82,9 +82,11 @@ export function WeightLogHistory() {
                 <TableRow key={log.id}>
                   <TableCell>{format(log.date.toDate(), 'PPP')}</TableCell>
                   <TableCell className="text-center">{log.weight.toFixed(1)}</TableCell>
-                  <TableCell className="text-right space-x-2">
-                    <EditWeightLogDialog log={log} />
-                    <DeleteWeightLogDialog log={log} />
+                  <TableCell className="text-right">
+                    <div className="flex items-center justify-end space-x-2">
+                      <EditWeightLogDialog log={log} />
+                      <DeleteWeightLogDialog log={log} />
+                    </div>
                   </TableCell>
                 </TableRow>
               ))}
