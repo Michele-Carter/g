@@ -110,7 +110,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 isActive={pathname === '/'}
                 tooltip="Dashboard"
               >
-                <LayoutDashboard />
+                <LayoutDashboard className="text-primary" />
                 Dashboard
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -120,7 +120,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 isActive={pathname === '/log-weight'}
                 tooltip="Log Weight"
               >
-                <Scale />
+                <Scale className="text-primary" />
                 Log Weight
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -130,7 +130,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 isActive={pathname === '/log-shots'}
                 tooltip="Log Shots"
               >
-                <Syringe />
+                <Syringe className="text-primary" />
                 Log Shots
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -140,7 +140,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 isActive={pathname === '/log-water'}
                 tooltip="Log Water"
               >
-                <GlassWater />
+                <GlassWater className="text-primary" />
                 Log Water
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -150,7 +150,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 isActive={pathname === '/log-protein'}
                 tooltip="Log Protein"
               >
-                <Beef />
+                <Beef className="text-primary" />
                 Log Protein
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -160,7 +160,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 isActive={pathname === '/log-calories'}
                 tooltip="Log Calories"
               >
-                <Flame />
+                <Flame className="text-primary" />
                 Log Calories
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -170,7 +170,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 isActive={pathname === '/log-measurements'}
                 tooltip="Log Measurements"
               >
-                <PersonStanding />
+                <PersonStanding className="text-primary" />
                 Log Measurements
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -180,7 +180,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 isActive={pathname === '/log-photos'}
                 tooltip="Log Photos"
               >
-                <Camera />
+                <Camera className="text-primary" />
                 Log Photos
               </SidebarMenuButton>
             </SidebarMenuItem>
