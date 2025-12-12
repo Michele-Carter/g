@@ -160,7 +160,12 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
   const formSchema = getLogSchema(logType);
   type FormSchemaType = z.infer<typeof formSchema>;
 
-  const defaultValues: Partial<FormSchemaType> = logToEdit
+  const form = useForm<FormSchemaType>({
+    resolver: zodResolver(formSchema),
+  });
+
+  useEffect(() => {
+    const defaultValues: Partial<FormSchemaType> = logToEdit
     ? {
         ...logToEdit,
         date: logToEdit.date.toDate(),
@@ -178,35 +183,8 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
         )),
         ...(logType === 'photos' ? { photo: null, notes: '' } : {}),
       };
-
-
-  const form = useForm<FormSchemaType>({
-    resolver: zodResolver(formSchema),
-    defaultValues: defaultValues as any,
-  });
-
-  useEffect(() => {
-     if (logToEdit) {
-      form.reset({
-        ...logToEdit,
-        date: logToEdit.date.toDate(),
-      });
-    } else {
-      form.reset({
-        date: new Date(),
-        ...(['weight', 'protein', 'calories', 'chest', 'waist', 'hips', 'leftUpperArm', 'rightUpperArm', 'leftThigh', 'rightThigh', 'leftCalf', 'rightCalf', 'dose', 'volume'].reduce(
-          (acc, key) => {
-            if (formSchema.shape.hasOwnProperty(key)) {
-              (acc as any)[key] = '';
-            }
-            return acc;
-          },
-          {}
-        )),
-        ...(logType === 'photos' ? { photo: null, notes: '' } : {}),
-      } as any);
-    }
-  }, [logType, form, logToEdit]);
+      form.reset(defaultValues as any);
+  }, [logType, form, logToEdit, formSchema.shape]);
 
   const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -306,6 +284,13 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
       }
     });
   };
+  
+  if (!form.formState.isDirty && !logToEdit) {
+    // Don't render the form until the default values have been set
+    // to prevent hydration errors.
+    return null;
+  }
+
 
   return (
     <Form {...form}>
