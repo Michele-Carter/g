@@ -1,6 +1,26 @@
 'use client';
 import { LogForm } from '@/components/log-form/LogForm';
+import { ProteinLogHistory } from '@/components/log-history/ProteinLogHistory';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Beef } from 'lucide-react';
+import { ProteinIntakeProgress } from '@/components/ProteinIntakeProgress';
 
 export default function LogProteinPage() {
-  return <LogForm logType="protein" />;
+  return (
+    <div className="space-y-6">
+      <ProteinIntakeProgress />
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Beef className="h-6 w-6" />
+            Add New Protein Log
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <LogForm logType="protein" />
+        </CardContent>
+      </Card>
+      <ProteinLogHistory />
+    </div>
+  );
 }

@@ -46,7 +46,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { Calendar } from '@/components/ui/calendar';
-import type { WeightLog, ShotLog, WaterLog } from '@/lib/types';
+import type { WeightLog, ShotLog, WaterLog, ProteinLog } from '@/lib/types';
 
 const getLogSchema = (logType: string) => {
   switch (logType) {
@@ -287,7 +287,7 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
             title: 'Log Added',
             description: 'Your entry has been saved successfully.',
           });
-          form.reset({ date: new Date(), ...(['weight', 'dose', 'chest', 'waist', 'hips', 'leftUpperArm', 'rightUpperArm', 'leftThigh', 'rightThigh', 'leftCalf', 'rightCalf', 'volume'].reduce((acc, key) => ({...acc, [key]: ''}), {})) } as any);
+          form.reset({ date: new Date(), ...(['weight', 'protein', 'dose', 'chest', 'waist', 'hips', 'leftUpperArm', 'rightUpperArm', 'leftThigh', 'rightThigh', 'leftCalf', 'rightCalf', 'volume'].reduce((acc, key) => ({...acc, [key]: ''}), {})) } as any);
         }
 
 
