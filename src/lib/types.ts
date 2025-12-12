@@ -25,8 +25,8 @@ export type MeasurementLog = {
   waist: number;
   hips: number;
   upperArms: number;
-  upperThighs: number;
-  calves: number;
+  leftThigh: number;
+  rightThigh: number;
 };
 
 export type PhotoLog = {

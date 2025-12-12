@@ -95,10 +95,10 @@
         "waist": { "type": "number" },
         "hips": { "type": "number" },
         "upperArms": { "type": "number" },
-        "upperThighs": { "type": "number" },
-        "calves": { "type": "number" }
+        "leftThigh": { "type": "number" },
+        "rightThigh": { "type": "number" }
       },
-      "required": ["date", "chest", "waist", "hips", "upperArms", "upperThighs", "calves"]
+      "required": ["date", "chest", "waist", "hips", "upperArms", "leftThigh", "rightThigh"]
     },
     "PhotoLog": {
       "title": "PhotoLog",

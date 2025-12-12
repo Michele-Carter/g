@@ -71,8 +71,8 @@ const getLogSchema = (logType: string) => {
         waist: z.coerce.number().min(1, 'Waist measurement is required'),
         hips: z.coerce.number().min(1, 'Hips measurement is required'),
         upperArms: z.coerce.number().min(1, 'Upper Arms measurement is required'),
-        upperThighs: z.coerce.number().min(1, 'Upper Thighs measurement is required'),
-        calves: z.coerce.number().min(1, 'Calves measurement is required'),
+        leftThigh: z.coerce.number().min(1, 'Left Thigh measurement is required'),
+        rightThigh: z.coerce.number().min(1, 'Right Thigh measurement is required'),
       });
     case 'photos':
       return z.object({
@@ -152,7 +152,7 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
       }
     : {
         date: new Date(),
-        ...(['weight', 'protein', 'calories', 'chest', 'waist', 'hips', 'upperArms', 'upperThighs', 'calves', 'dose'].reduce(
+        ...(['weight', 'protein', 'calories', 'chest', 'waist', 'hips', 'upperArms', 'leftThigh', 'rightThigh', 'dose'].reduce(
           (acc, key) => {
             if (formSchema.shape.hasOwnProperty(key)) {
               (acc as any)[key] = '';
@@ -179,7 +179,7 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
     } else {
       form.reset({
         date: new Date(),
-        ...(['weight', 'protein', 'calories', 'chest', 'waist', 'hips', 'upperArms', 'upperThighs', 'calves', 'dose'].reduce(
+        ...(['weight', 'protein', 'calories', 'chest', 'waist', 'hips', 'upperArms', 'leftThigh', 'rightThigh', 'dose'].reduce(
           (acc, key) => {
             if (formSchema.shape.hasOwnProperty(key)) {
               (acc as any)[key] = '';
@@ -441,10 +441,10 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
             />
             <FormField
               control={form.control}
-              name="upperThighs"
+              name="leftThigh"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Upper Thighs (in)</FormLabel>
+                  <FormLabel>Left Thigh (in)</FormLabel>
                   <FormControl>
                     <Input type="number" step="0.1" {...field} value={field.value || ''} />
                   </FormControl>
@@ -454,10 +454,10 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
             />
             <FormField
               control={form.control}
-              name="calves"
+              name="rightThigh"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Calves (in)</FormLabel>
+                  <FormLabel>Right Thigh (in)</FormLabel>
                   <FormControl>
                     <Input type="number" step="0.1" {...field} value={field.value || ''} />
                   </FormControl>
