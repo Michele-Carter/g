@@ -39,7 +39,7 @@ export function TotalWeightLost() {
   }, [weightLogs]);
 
   return (
-    <Card>
+    <Card className="flex flex-col flex-grow">
       <CardHeader className="flex flex-row items-center justify-between">
         <div className="space-y-1.5">
           <CardTitle className="flex items-center gap-2">
@@ -79,7 +79,7 @@ export function TotalShots() {
   const { data: shotLogs, isLoading } = useCollection<ShotLog>(shotLogsQuery);
   
   return (
-    <Card>
+    <Card className="flex flex-col flex-grow">
       <CardHeader className="flex flex-row items-center justify-between">
         <div className="space-y-1.5">
           <CardTitle className="flex items-center gap-2">

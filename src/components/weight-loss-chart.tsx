@@ -58,7 +58,7 @@ export function WeightLossChart() {
   }, [weightLogs]);
 
   return (
-    <Card>
+    <Card className="flex flex-col h-full">
       <CardHeader className="flex flex-row items-center justify-between">
         <div className="space-y-1.5">
           <CardTitle className="flex items-center gap-2">
@@ -70,7 +70,7 @@ export function WeightLossChart() {
         </div>
         <AddLogDialog logType="weight" />
       </CardHeader>
-      <CardContent>
+      <CardContent className="flex-grow flex items-center justify-center">
         {isLoading && <p>Loading chart data...</p>}
         {error && (
           <p className="text-destructive">
@@ -90,7 +90,7 @@ export function WeightLossChart() {
           chartData.length > 0 && (
             <ChartContainer
               config={chartConfig}
-              className="min-h-[200px] w-full"
+              className="min-h-[200px] w-full h-full"
             >
               <LineChart
                 accessibilityLayer
