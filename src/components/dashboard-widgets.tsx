@@ -14,6 +14,8 @@ import type { WeightLog, ShotLog } from '@/lib/types';
 import { AddLogDialog } from './add-log-dialog';
 import { differenceInDays, addDays } from 'date-fns';
 import { InfoCard } from './info-card';
+import { cn } from '@/lib/utils';
+
 
 export function TotalWeightLost() {
   const { firestore, user } = useFirebase();
@@ -86,10 +88,35 @@ export function TotalShots() {
     }
     const lastShotDate = shotLogs[0].date.toDate();
     const nextShotDate = addDays(lastShotDate, 7);
-    const daysRemaining = differenceInDays(nextShotDate, new Date());
-    return daysRemaining > 0 ? daysRemaining : 0;
+    return differenceInDays(nextShotDate, new Date());
   }, [shotLogs]);
   
+  const DueDateText = () => {
+    if (daysUntilNextShot === null) {
+      return null;
+    }
+  
+    if (daysUntilNextShot === 0) {
+      return <span className="text-green-400">Your shot is due today</span>;
+    }
+  
+    if (daysUntilNextShot < 0) {
+      const overdueDays = Math.abs(daysUntilNextShot);
+      return (
+        <span className="text-green-400">
+          Overdue by <span className="text-[1.3em] font-bold">{overdueDays}</span> day{overdueDays !== 1 ? 's' : ''}
+        </span>
+      );
+    }
+  
+    return (
+      <span className="text-muted-foreground">
+        Next shot due in {daysUntilNextShot} day{daysUntilNextShot !== 1 ? 's' : ''}
+      </span>
+    );
+  };
+  
+
   return (
     <Card className="flex flex-col flex-grow">
       <CardHeader className="flex flex-row items-center justify-between">
@@ -112,11 +139,9 @@ export function TotalShots() {
             <p className="text-4xl font-bold tracking-tighter">
                 {shotLogs?.length || 0}
             </p>
-            {daysUntilNextShot !== null && (
-               <span className="text-sm text-muted-foreground">
-                  Next shot due in {daysUntilNextShot} day{daysUntilNextShot !== 1 ? 's' : ''}
-                </span>
-            )}
+            <div className="text-sm">
+                <DueDateText />
+            </div>
           </div>
         )}
       </CardContent>
