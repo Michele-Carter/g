@@ -9,9 +9,11 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Syringe, TrendingDown } from 'lucide-react';
+import { Syringe, TrendingDown, CalendarClock } from 'lucide-react';
 import type { WeightLog, ShotLog } from '@/lib/types';
 import { AddLogDialog } from './add-log-dialog';
+import { differenceInDays, addDays } from 'date-fns';
+import { InfoCard } from './info-card';
 
 export function TotalWeightLost() {
   const { firestore, user } = useFirebase();
@@ -73,10 +75,20 @@ export function TotalShots() {
 
   const shotLogsQuery = useMemoFirebase(() => {
     if (!user) return null;
-    return query(collection(firestore, 'users', user.uid, 'shotLogs'));
+    return query(collection(firestore, 'users', user.uid, 'shotLogs'), orderBy('date', 'desc'));
   }, [firestore, user]);
 
   const { data: shotLogs, isLoading } = useCollection<ShotLog>(shotLogsQuery);
+
+  const daysUntilNextShot = useMemo(() => {
+    if (!shotLogs || shotLogs.length === 0) {
+      return null;
+    }
+    const lastShotDate = shotLogs[0].date.toDate();
+    const nextShotDate = addDays(lastShotDate, 7);
+    const daysRemaining = differenceInDays(nextShotDate, new Date());
+    return daysRemaining > 0 ? daysRemaining : 0;
+  }, [shotLogs]);
   
   return (
     <Card className="flex flex-col flex-grow">
@@ -92,13 +104,23 @@ export function TotalShots() {
         </div>
         <AddLogDialog logType="shots" />
       </CardHeader>
-      <CardContent>
+      <CardContent className="flex flex-col justify-end flex-grow">
         {isLoading ? (
             <p className="text-2xl font-bold">Loading...</p>
         ) : (
+          <div className="space-y-4">
             <p className="text-4xl font-bold tracking-tighter">
                 {shotLogs?.length || 0}
             </p>
+            {daysUntilNextShot !== null && (
+              <InfoCard
+                icon={<CalendarClock className="h-5 w-5" />}
+                title="Next Shot Due"
+                value={`${daysUntilNextShot} day${daysUntilNextShot !== 1 ? 's' : ''}`}
+                description="Shots are recommended every 7 days."
+              />
+            )}
+          </div>
         )}
       </CardContent>
     </Card>
