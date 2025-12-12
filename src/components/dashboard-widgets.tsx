@@ -52,9 +52,9 @@ export function TotalWeightLost() {
           <p className="text-2xl font-bold">Loading...</p>
         ) : (
           <p className="text-lg sm:text-4xl font-bold tracking-tighter">
-            {totalWeightLost.toFixed(1)} <span className="text-lg font-medium text-muted-foreground">kgs</span>
+            {totalWeightLost.toFixed(1)} <span className="text-xs sm:text-lg font-medium text-muted-foreground">kgs</span>
              {totalWeightLost > 0 && (
-                <span className="text-base font-medium text-muted-foreground ml-2">({weightLossPercentage.toFixed(1)}%)</span>
+                <span className="text-xs sm:text-base font-medium text-muted-foreground ml-2">({weightLossPercentage.toFixed(1)}%)</span>
               )}
           </p>
         )}
@@ -127,7 +127,7 @@ export function TotalShots() {
             <p className="text-lg sm:text-4xl font-bold tracking-tighter">
                 {shotLogs?.length || 0}
             </p>
-            <div className="text-sm">
+            <div className="text-xs sm:text-sm">
                 <DueDateText />
             </div>
           </div>
