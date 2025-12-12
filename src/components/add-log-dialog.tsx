@@ -74,7 +74,9 @@ export function AddLogDialog({ logType }: AddLogDialogProps) {
           </DialogTitle>
           <DialogDescription>{details.description}</DialogDescription>
         </DialogHeader>
-        <LogForm logType={logType} onSave={handleSave} />
+        {/* The key={logType + open} is crucial. It forces React to re-mount LogForm
+            every time the dialog is opened, resetting its state and fixing the calendar bug. */}
+        {open && <LogForm key={logType + String(open)} logType={logType} onSave={handleSave} />}
       </DialogContent>
     </Dialog>
   );
