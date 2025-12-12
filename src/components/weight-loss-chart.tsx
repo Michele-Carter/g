@@ -22,7 +22,6 @@ import {
 } from '@/components/ui/chart';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid } from 'recharts';
 import { Scale } from 'lucide-react';
-import { AddLogDialog } from './add-log-dialog';
 import type { WeightLog } from '@/lib/types';
 
 const chartConfig = {
@@ -59,7 +58,7 @@ export function WeightLossChart() {
 
   return (
     <Card className="flex flex-col h-full">
-      <CardHeader className="flex flex-row items-center justify-between">
+      <CardHeader>
         <div className="space-y-1.5">
           <CardTitle className="flex items-center gap-2">
             <Scale className="h-6 w-6 text-primary" /> Weight Progress
@@ -68,7 +67,6 @@ export function WeightLossChart() {
             Here is a visual representation of your weight over time.
           </CardDescription>
         </div>
-        <AddLogDialog logType="weight" />
       </CardHeader>
       <CardContent className="flex-grow flex items-center justify-center">
         {isLoading && <p>Loading chart data...</p>}
