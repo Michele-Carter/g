@@ -45,7 +45,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { Calendar } from '@/components/ui/calendar';
-import type { WeightLog } from '@/lib/types';
+import type { WeightLog, ShotLog } from '@/lib/types';
 
 const getLogSchema = (logType: string) => {
   switch (logType) {
@@ -129,7 +129,7 @@ const logTypeDetails = {
 type LogFormProps = {
   logType: keyof typeof logTypeDetails;
   onSave?: () => void;
-  logToEdit?: WeightLog;
+  logToEdit?: any; // Using any for now to accommodate different log types
 };
 
 export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
@@ -144,8 +144,8 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
 
   const defaultValues: Partial<FormSchemaType> = logToEdit
     ? {
+        ...logToEdit,
         date: logToEdit.date.toDate(),
-        weight: logToEdit.weight,
       }
     : {
         date: new Date(),
@@ -170,8 +170,8 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
   useEffect(() => {
      if (logToEdit) {
       form.reset({
+        ...logToEdit,
         date: logToEdit.date.toDate(),
-        weight: logToEdit.weight,
       });
     } else {
       form.reset({
@@ -269,7 +269,7 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
             title: 'Log Added',
             description: 'Your entry has been saved successfully.',
           });
-          form.reset({ date: new Date(), weight: '' } as any);
+          form.reset({ date: new Date(), ...(['weight', 'dose'].reduce((acc, key) => ({...acc, [key]: ''}), {})) } as any);
         }
 
 
@@ -360,7 +360,7 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
               <FormItem>
                 <FormLabel>Protein (grams)</FormLabel>
                 <FormControl>
-                  <Input type="number" {...field} />
+                  <Input type="number" {...field} value={field.value || ''} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -375,7 +375,7 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
               <FormItem>
                 <FormLabel>Calories</FormLabel>
                 <FormControl>
-                  <Input type="number" {...field} />
+                  <Input type="number" {...field} value={field.value || ''} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -391,7 +391,7 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
                 <FormItem>
                   <FormLabel>Neck (in)</FormLabel>
                   <FormControl>
-                    <Input type="number" step="0.1" {...field} />
+                    <Input type="number" step="0.1" {...field} value={field.value || ''} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -404,7 +404,7 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
                 <FormItem>
                   <FormLabel>Waist (in)</FormLabel>
                   <FormControl>
-                    <Input type="number" step="0.1" {...field} />
+                    <Input type="number" step="0.1" {...field} value={field.value || ''} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -417,7 +417,7 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
                 <FormItem>
                   <FormLabel>Hips (in)</FormLabel>
                   <FormControl>
-                    <Input type="number" step="0.1" {...field} />
+                    <Input type="number" step="0.1" {...field} value={field.value || ''} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -482,7 +482,7 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
                 <FormItem>
                   <FormLabel>Notes</FormLabel>
                   <FormControl>
-                    <Input placeholder="Optional notes..." {...field} />
+                    <Input placeholder="Optional notes..." {...field} value={field.value || ''} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -498,7 +498,7 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
               <FormItem>
                 <FormLabel>Dose (e.g., mg or ml)</FormLabel>
                 <FormControl>
-                  <Input type="number" step="0.1" {...field} />
+                  <Input type="number" step="0.1" {...field} value={field.value || ''} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
