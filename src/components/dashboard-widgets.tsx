@@ -9,13 +9,9 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Syringe, TrendingDown, CalendarClock } from 'lucide-react';
+import { Syringe, TrendingDown } from 'lucide-react';
 import type { WeightLog, ShotLog } from '@/lib/types';
-import { AddLogDialog } from './add-log-dialog';
 import { differenceInDays, addDays } from 'date-fns';
-import { InfoCard } from './info-card';
-import { cn } from '@/lib/utils';
-
 
 export function TotalWeightLost() {
   const { firestore, user } = useFirebase();
@@ -129,7 +125,6 @@ export function TotalShots() {
             Total number of shots you've logged.
           </CardDescription>
         </div>
-        <AddLogDialog logType="shots" />
       </CardHeader>
       <CardContent className="flex flex-col justify-end flex-grow">
         {isLoading ? (
