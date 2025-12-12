@@ -13,7 +13,7 @@ export default function LogShotsPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Syringe className="h-6 w-6" />
-            Log New Shot Entry
+            Add New Log
           </CardTitle>
         </CardHeader>
         <CardContent>
