@@ -33,6 +33,12 @@ export type PhotoLog = {
   notes?: string;
 };
 
+export type ShotLog = {
+  id: string;
+  date: Timestamp;
+  dose: number;
+};
+
 export type ActivityLog = {
   id: string;
   type: 'weight' | 'protein' | 'calories' | 'measurements' | 'photos';
