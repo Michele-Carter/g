@@ -216,7 +216,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       <AlertDialogCancel>Cancel</AlertDialogCancel>
                       <AlertDialogAction
                         onClick={handleDeleteAccount}
-                        className="bg-destructive hover:bg-destructive/90 text-destructive-foreground"
                       >
                         Delete
                       </AlertDialogAction>

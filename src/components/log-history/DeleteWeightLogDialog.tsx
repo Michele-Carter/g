@@ -58,8 +58,8 @@ export function DeleteWeightLogDialog({ log }: DeleteWeightLogDialogProps) {
   return (
     <AlertDialog open={open} onOpenChange={setOpen}>
       <AlertDialogTrigger asChild>
-        <Button variant="ghost" size="icon">
-          <Trash2 className="h-4 w-4 text-destructive" />
+        <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive">
+          <Trash2 className="h-4 w-4" />
           <span className="sr-only">Delete Log</span>
         </Button>
       </AlertDialogTrigger>
@@ -75,7 +75,6 @@ export function DeleteWeightLogDialog({ log }: DeleteWeightLogDialogProps) {
           <AlertDialogCancel>Cancel</AlertDialogCancel>
           <AlertDialogAction
             onClick={handleDelete}
-            className="bg-destructive hover:bg-destructive/90 text-destructive-foreground"
           >
             Delete
           </AlertDialogAction>
