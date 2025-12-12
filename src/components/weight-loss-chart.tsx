@@ -133,7 +133,10 @@ export function WeightLossChart() {
                   stroke="url(#colorWeight)"
                   strokeWidth={3}
                   dot={{
-                    r: 0,
+                    r: 4,
+                    fill: 'hsl(var(--primary))',
+                    stroke: 'hsl(var(--background))',
+                    strokeWidth: 2,
                   }}
                   activeDot={{
                     r: 6,
