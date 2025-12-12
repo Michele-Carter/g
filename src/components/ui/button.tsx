@@ -10,7 +10,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "text-primary-foreground shadow-md transition-all relative overflow-hidden",
+          "text-primary-foreground shadow-md transition-all relative overflow-hidden bg-gradient-to-r from-[hsl(var(--chart-1))] via-[hsl(var(--chart-2))] via-[hsl(var(--chart-3))] to-[hsl(var(--chart-4))]",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
@@ -41,37 +41,14 @@ export interface ButtonProps
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, children, ...props }, ref) => {
+  ({ className, variant, size, asChild = false, ...props }, ref) => {
     const Comp = asChild ? Slot : "button"
-
-    if (variant === "default") {
-      return (
-        <Comp
-          className={cn(buttonVariants({ variant, size, className }))}
-          ref={ref}
-          {...props}
-        >
-          <span
-            className="absolute -inset-0.5"
-            style={{
-              backgroundImage:
-                "linear-gradient(to right, hsl(var(--chart-1)) 20%, hsl(var(--chart-2)) 45%, hsl(var(--chart-3)) 75%, hsl(var(--chart-4)) 100%)",
-            }}
-          />
-          <span className="absolute inset-0 bg-background/80" />
-          <span className="relative z-10">{children}</span>
-        </Comp>
-      )
-    }
-
     return (
       <Comp
         className={cn(buttonVariants({ variant, size, className }))}
         ref={ref}
         {...props}
-      >
-        {children}
-      </Comp>
+      />
     )
   }
 )
