@@ -224,9 +224,7 @@ export function LogForm({ logType, onSave }: LogFormProps) {
           user.uid,
           logTypeDetails[logType].collectionName
         );
-        addDoc(collectionRef, dataToSave).catch((error) => {
-          console.error('Error adding document: ', error);
-        });
+        await addDoc(collectionRef, dataToSave);
         toast({
           title: 'Log Added',
           description: 'Your entry has been saved successfully.',
