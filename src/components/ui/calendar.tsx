@@ -23,22 +23,24 @@ function Calendar({
   showOutsideDays = true,
   ...props
 }: CalendarProps) {
-  const [month, setMonth] = React.useState<Date>(props.month ?? props.defaultMonth ?? new Date());
+  const [month, setMonth] = React.useState<Date>(props.month || props.defaultMonth || new Date());
 
   React.useEffect(() => {
-    if (props.month) {
+    if (props.month && props.month.getTime() !== month.getTime()) {
       setMonth(props.month);
     }
-  }, [props.month]);
+  }, [props.month, month]);
+  
+  const handleMonthChange = (newMonth: Date) => {
+    setMonth(newMonth);
+    props.onMonthChange?.(newMonth);
+  };
 
   return (
     <DayPicker
       showOutsideDays={showOutsideDays}
       month={month}
-      onMonthChange={(newMonth) => {
-        setMonth(newMonth);
-        props.onMonthChange?.(newMonth);
-      }}
+      onMonthChange={handleMonthChange}
       captionLayout="dropdown-buttons"
       fromYear={1900}
       toYear={2100}
@@ -49,7 +51,7 @@ function Calendar({
         month: "space-y-4",
 
         /* ---------- Caption row (INLINE, NO WRAP) ---------- */
-        caption: "flex w-full items-center justify-center pt-1",
+        caption: "flex justify-between w-full items-center pt-1",
         caption_label: "text-sm font-medium",
         dropdowns: "inline-flex items-center gap-2",
         nav: "flex items-center gap-1",
@@ -57,7 +59,7 @@ function Calendar({
         /* ---------- Nav buttons (v9) ---------- */
         button: cn(
           buttonVariants({ variant: "ghost" }),
-          "h-8 w-8 p-0 -ml-1 text-[#7C4DFF] hover:bg-[#7C4DFF]/10"
+          "h-8 w-8 p-0 -ml-1 text-primary hover:bg-primary/10"
         ),
         button_previous: "",
         button_next: "",
@@ -94,11 +96,11 @@ function Calendar({
         Chevron: ({ orientation, ...chevProps }) =>
           orientation === "left" ? (
             <ChevronLeft
-              className={cn("h-5 w-5 text-[#7C4DFF]", chevProps.className)}
+              className={cn("h-5 w-5 text-primary", chevProps.className)}
             />
           ) : (
             <ChevronRight
-              className={cn("h-5 w-5 text-[#7C4DFF]", chevProps.className)}
+              className={cn("h-5 w-5 text-primary", chevProps.className)}
             />
           ),
 
