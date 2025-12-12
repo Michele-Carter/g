@@ -51,7 +51,7 @@ export function TotalWeightLost() {
         {isLoading ? (
           <p className="text-2xl font-bold">Loading...</p>
         ) : (
-          <p className="text-4xl font-bold tracking-tighter">
+          <p className="text-lg sm:text-4xl font-bold tracking-tighter">
             {totalWeightLost.toFixed(1)} <span className="text-lg font-medium text-muted-foreground">kgs</span>
              {totalWeightLost > 0 && (
                 <span className="text-base font-medium text-muted-foreground ml-2">({weightLossPercentage.toFixed(1)}%)</span>
@@ -124,7 +124,7 @@ export function TotalShots() {
             <p className="text-2xl font-bold">Loading...</p>
         ) : (
           <div className="flex items-baseline justify-between">
-            <p className="text-4xl font-bold tracking-tighter">
+            <p className="text-lg sm:text-4xl font-bold tracking-tighter">
                 {shotLogs?.length || 0}
             </p>
             <div className="text-sm">
