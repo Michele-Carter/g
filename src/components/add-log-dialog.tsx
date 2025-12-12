@@ -10,7 +10,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import { PlusCircle, Scale, Beef, Flame, PersonStanding, Camera, Syringe } from 'lucide-react';
+import { PlusCircle, Scale, Beef, Flame, PersonStanding, Camera, Syringe, GlassWater } from 'lucide-react';
 import { LogForm } from '@/components/log-form';
 
 const logTypeDetails = {
@@ -44,6 +44,11 @@ const logTypeDetails = {
     description: 'Add a new shot entry.',
     icon: <Syringe className="h-6 w-6" />,
   },
+  water: {
+    title: 'Log Water',
+    description: 'Add a new water intake entry.',
+    icon: <GlassWater className="h-6 w-6" />,
+  }
 };
 
 type AddLogDialogProps = {
@@ -75,7 +80,7 @@ export function AddLogDialog({ logType }: AddLogDialogProps) {
           <DialogDescription>{details.description}</DialogDescription>
         </DialogHeader>
         {/* The key is crucial. It forces React to re-mount LogForm
-            every time the dialog is opened, resetting its state and fixing the calendar bug. */}
+            every time the dialog is opened, resetting its state. */}
         {open && <LogForm key={logType + String(open)} logType={logType} onSave={handleSave} />}
       </DialogContent>
     </Dialog>

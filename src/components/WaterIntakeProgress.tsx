@@ -13,10 +13,11 @@ import { Progress } from '@/components/ui/progress';
 import { GlassWater } from 'lucide-react';
 import type { WaterLog } from '@/lib/types';
 import { startOfDay, endOfDay } from 'date-fns';
+import { AddLogDialog } from './add-log-dialog';
 
 const DAILY_GOAL_ML = 2000;
 
-export function WaterIntakeProgress() {
+export function WaterIntakeProgress({ showAddButton = false }: { showAddButton?: boolean }) {
   const { firestore, user } = useFirebase();
 
   const { startOfToday, endOfToday } = useMemo(() => {
@@ -51,14 +52,17 @@ export function WaterIntakeProgress() {
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-lg">
-          <GlassWater className="h-5 w-5 text-muted-foreground" />
-          Today's Water Intake
-        </CardTitle>
-        <CardDescription>
-          Your progress towards your daily goal of {DAILY_GOAL_ML / 1000}L.
-        </CardDescription>
+      <CardHeader className="flex flex-row items-center justify-between">
+        <div>
+          <CardTitle className="flex items-center gap-2 text-lg">
+            <GlassWater className="h-5 w-5 text-muted-foreground" />
+            Today's Water
+          </CardTitle>
+          <CardDescription>
+            Goal: {DAILY_GOAL_ML / 1000}L
+          </CardDescription>
+        </div>
+        {showAddButton && <AddLogDialog logType="water" />}
       </CardHeader>
       <CardContent>
         {isLoading ? (

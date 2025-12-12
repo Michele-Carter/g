@@ -5,6 +5,7 @@ import { FirebaseClientProvider } from '@/firebase';
 import { AppShell } from '@/components/AppShell';
 
 export const metadata: Metadata = {
+  viewport: "width=device-width, initial-scale=1",
   title: 'GLP-1 Companion',
   description: 'Log and track your GLP-1 journey',
 };

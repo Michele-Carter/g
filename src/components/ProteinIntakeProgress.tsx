@@ -13,10 +13,11 @@ import { Progress } from '@/components/ui/progress';
 import { Beef } from 'lucide-react';
 import type { ProteinLog } from '@/lib/types';
 import { startOfDay, endOfDay } from 'date-fns';
+import { AddLogDialog } from './add-log-dialog';
 
 const DAILY_GOAL_GRAMS = 100;
 
-export function ProteinIntakeProgress() {
+export function ProteinIntakeProgress({ showAddButton = false }: { showAddButton?: boolean }) {
   const { firestore, user } = useFirebase();
 
   const { startOfToday, endOfToday } = useMemo(() => {
@@ -51,14 +52,17 @@ export function ProteinIntakeProgress() {
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-lg">
-          <Beef className="h-5 w-5 text-muted-foreground" />
-          Today's Protein Intake
-        </CardTitle>
-        <CardDescription>
-          Your progress towards your daily goal of {DAILY_GOAL_GRAMS}g.
-        </CardDescription>
+      <CardHeader className="flex flex-row items-center justify-between">
+        <div>
+          <CardTitle className="flex items-center gap-2 text-lg">
+            <Beef className="h-5 w-5 text-muted-foreground" />
+            Today's Protein
+          </CardTitle>
+          <CardDescription>
+            Goal: {DAILY_GOAL_GRAMS}g
+          </CardDescription>
+        </div>
+        {showAddButton && <AddLogDialog logType="protein" />}
       </CardHeader>
       <CardContent>
         {isLoading ? (
