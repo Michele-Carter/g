@@ -3,10 +3,12 @@ import { LogForm } from '@/components/log-form/LogForm';
 import { WeightLogHistory } from '@/components/log-history/WeightLogHistory';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Scale } from 'lucide-react';
+import { WeightSummaryWidgets } from '@/components/WeightSummaryWidgets';
 
 export default function LogWeightPage() {
   return (
     <div className="space-y-6">
+      <WeightSummaryWidgets />
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">

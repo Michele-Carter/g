@@ -1,0 +1,95 @@
+'use client';
+import { useMemo } from 'react';
+import { collection, query, orderBy } from 'firebase/firestore';
+import { useFirebase, useCollection, useMemoFirebase } from '@/firebase';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { TrendingDown, Dumbbell, Weight } from 'lucide-react';
+import type { WeightLog } from '@/lib/types';
+
+export function WeightSummaryWidgets() {
+  const { firestore, user } = useFirebase();
+
+  const weightLogsQuery = useMemoFirebase(() => {
+    if (!user) return null;
+    return query(collection(firestore, 'users', user.uid, 'weightLogs'), orderBy('date', 'asc'));
+  }, [firestore, user]);
+
+  const { data: weightLogs, isLoading } = useCollection<WeightLog>(weightLogsQuery);
+
+  const { startingWeight, currentWeight, weightLoss } = useMemo(() => {
+    if (!weightLogs || weightLogs.length === 0) {
+      return { startingWeight: 0, currentWeight: 0, weightLoss: 0 };
+    }
+
+    const firstLog = weightLogs[0];
+    const lastLog = weightLogs[weightLogs.length - 1];
+
+    const startingWeight = firstLog.weight;
+    const currentWeight = lastLog.weight;
+    const weightLoss = startingWeight - currentWeight;
+
+    return { startingWeight, currentWeight, weightLoss };
+  }, [weightLogs]);
+
+  return (
+    <div className="grid gap-6 md:grid-cols-3">
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-lg">
+            <Dumbbell className="h-5 w-5 text-muted-foreground" />
+            Starting Weight
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          {isLoading ? (
+            <p className="text-2xl font-bold">Loading...</p>
+          ) : (
+            <p className="text-2xl font-bold tracking-tighter">
+              {startingWeight.toFixed(1)} <span className="text-base font-medium text-muted-foreground">kgs</span>
+            </p>
+          )}
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-lg">
+            <Weight className="h-5 w-5 text-muted-foreground" />
+            Current Weight
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          {isLoading ? (
+            <p className="text-2xl font-bold">Loading...</p>
+          ) : (
+            <p className="text-2xl font-bold tracking-tighter">
+              {currentWeight.toFixed(1)} <span className="text-base font-medium text-muted-foreground">kgs</span>
+            </p>
+          )}
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-lg">
+            <TrendingDown className="h-5 w-5 text-muted-foreground" />
+            Weight Loss
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          {isLoading ? (
+            <p className="text-2xl font-bold">Loading...</p>
+          ) : (
+            <p className="text-2xl font-bold tracking-tighter">
+              {weightLoss.toFixed(1)} <span className="text-base font-medium text-muted-foreground">kgs</span>
+            </p>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
