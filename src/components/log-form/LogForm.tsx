@@ -67,9 +67,12 @@ const getLogSchema = (logType: string) => {
     case 'measurements':
       return z.object({
         date: z.date(),
-        neck: z.coerce.number().min(1, 'Neck measurement is required'),
+        chest: z.coerce.number().min(1, 'Chest measurement is required'),
         waist: z.coerce.number().min(1, 'Waist measurement is required'),
         hips: z.coerce.number().min(1, 'Hips measurement is required'),
+        upperArms: z.coerce.number().min(1, 'Upper Arms measurement is required'),
+        upperThighs: z.coerce.number().min(1, 'Upper Thighs measurement is required'),
+        calves: z.coerce.number().min(1, 'Calves measurement is required'),
       });
     case 'photos':
       return z.object({
@@ -149,7 +152,7 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
       }
     : {
         date: new Date(),
-        ...(['weight', 'protein', 'calories', 'neck', 'waist', 'hips', 'dose'].reduce(
+        ...(['weight', 'protein', 'calories', 'chest', 'waist', 'hips', 'upperArms', 'upperThighs', 'calves', 'dose'].reduce(
           (acc, key) => {
             if (formSchema.shape.hasOwnProperty(key)) {
               (acc as any)[key] = '';
@@ -176,7 +179,7 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
     } else {
       form.reset({
         date: new Date(),
-        ...(['weight', 'protein', 'calories', 'neck', 'waist', 'hips', 'dose'].reduce(
+        ...(['weight', 'protein', 'calories', 'chest', 'waist', 'hips', 'upperArms', 'upperThighs', 'calves', 'dose'].reduce(
           (acc, key) => {
             if (formSchema.shape.hasOwnProperty(key)) {
               (acc as any)[key] = '';
@@ -383,13 +386,13 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
           />
         )}
         {logType === 'measurements' && (
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
             <FormField
               control={form.control}
-              name="neck"
+              name="chest"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Neck (in)</FormLabel>
+                  <FormLabel>Chest (in)</FormLabel>
                   <FormControl>
                     <Input type="number" step="0.1" {...field} value={field.value || ''} />
                   </FormControl>
@@ -416,6 +419,45 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Hips (in)</FormLabel>
+                  <FormControl>
+                    <Input type="number" step="0.1" {...field} value={field.value || ''} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="upperArms"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Upper Arms (in)</FormLabel>
+                  <FormControl>
+                    <Input type="number" step="0.1" {...field} value={field.value || ''} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="upperThighs"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Upper Thighs (in)</FormLabel>
+                  <FormControl>
+                    <Input type="number" step="0.1" {...field} value={field.value || ''} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="calves"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Calves (in)</FormLabel>
                   <FormControl>
                     <Input type="number" step="0.1" {...field} value={field.value || ''} />
                   </FormControl>

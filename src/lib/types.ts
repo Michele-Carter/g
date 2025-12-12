@@ -21,9 +21,12 @@ export type CalorieLog = {
 export type MeasurementLog = {
   id?: string;
   date: Timestamp;
-  neck: number;
+  chest: number;
   waist: number;
   hips: number;
+  upperArms: number;
+  upperThighs: number;
+  calves: number;
 };
 
 export type PhotoLog = {

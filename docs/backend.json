@@ -91,11 +91,14 @@
           "type": "string",
           "format": "date-time"
         },
-        "neck": { "type": "number" },
+        "chest": { "type": "number" },
         "waist": { "type": "number" },
-        "hips": { "type": "number" }
+        "hips": { "type": "number" },
+        "upperArms": { "type": "number" },
+        "upperThighs": { "type": "number" },
+        "calves": { "type": "number" }
       },
-      "required": ["date", "neck", "waist", "hips"]
+      "required": ["date", "chest", "waist", "hips", "upperArms", "upperThighs", "calves"]
     },
     "PhotoLog": {
       "title": "PhotoLog",
