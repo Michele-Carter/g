@@ -24,7 +24,7 @@ export function TotalWeightLost() {
   const { data: weightLogs, isLoading } = useCollection<WeightLog>(weightLogsQuery);
 
   const { totalWeightLost, weightLossPercentage } = useMemo(() => {
-    if (!weightLogs || weightLogs.length === 0) {
+    if (!weightLogs || weightLogs.length < 1) {
       return { totalWeightLost: 0, weightLossPercentage: 0 };
     }
     
