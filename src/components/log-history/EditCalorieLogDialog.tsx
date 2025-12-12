@@ -36,7 +36,7 @@ export function EditCalorieLogDialog({ log }: EditCalorieLogDialogProps) {
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Flame className="h-6 w-6" />
+            <Flame className="h-6 w-6 text-primary" />
             Edit Calorie Log
           </DialogTitle>
           <DialogDescription>

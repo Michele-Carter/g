@@ -68,7 +68,7 @@ export function MeasurementSummaryWidgets() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <PersonStanding className="h-5 w-5 text-muted-foreground" />
+            <PersonStanding className="h-5 w-5 text-primary" />
             Starting Measurements
           </CardTitle>
         </CardHeader>
@@ -97,7 +97,7 @@ export function MeasurementSummaryWidgets() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <TrendingDown className="h-5 w-5 text-muted-foreground" />
+            <TrendingDown className="h-5 w-5 text-primary" />
             Current Measurements
           </CardTitle>
         </CardHeader>

@@ -13,7 +13,7 @@ function LogCaloriesPage() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Flame className="h-6 w-6" />
+            <Flame className="h-6 w-6 text-primary" />
             Add New Calorie Log
           </CardTitle>
         </CardHeader>

@@ -50,7 +50,7 @@ export function ProteinLogHistory() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Beef className="h-6 w-6" /> Protein Log History
+          <Beef className="h-6 w-6 text-primary" /> Protein Log History
         </CardTitle>
         <CardDescription>A record of your logged protein intake.</CardDescription>
       </CardHeader>

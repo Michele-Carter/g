@@ -50,7 +50,7 @@ export function WeightLogHistory() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Scale className="h-6 w-6" /> Weight Log History
+          <Scale className="h-6 w-6 text-primary" /> Weight Log History
         </CardTitle>
         <CardDescription>
           Here is a history of your weight log entries.

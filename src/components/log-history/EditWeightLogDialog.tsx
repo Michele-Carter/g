@@ -36,7 +36,7 @@ export function EditWeightLogDialog({ log }: EditWeightLogDialogProps) {
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Scale className="h-6 w-6" />
+            <Scale className="h-6 w-6 text-primary" />
             Edit Weight Log
           </DialogTitle>
           <DialogDescription>

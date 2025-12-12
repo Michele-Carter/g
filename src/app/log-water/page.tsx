@@ -13,7 +13,7 @@ function LogWaterPage() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <GlassWater className="h-6 w-6" />
+            <GlassWater className="h-6 w-6 text-primary" />
             Add New Water Log
           </CardTitle>
         </CardHeader>

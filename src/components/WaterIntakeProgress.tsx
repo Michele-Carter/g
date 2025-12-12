@@ -55,7 +55,7 @@ export function WaterIntakeProgress({ showAddButton = false }: { showAddButton?:
       <CardHeader className="flex flex-row items-center justify-between">
         <div>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <GlassWater className="h-5 w-5 text-muted-foreground" />
+            <GlassWater className="h-5 w-5 text-primary" />
             Today's Water
           </CardTitle>
           <CardDescription>

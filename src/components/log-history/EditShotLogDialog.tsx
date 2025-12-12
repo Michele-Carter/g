@@ -36,7 +36,7 @@ export function EditShotLogDialog({ log }: EditShotLogDialogProps) {
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Syringe className="h-6 w-6" />
+            <Syringe className="h-6 w-6 text-primary" />
             Edit Shot Log
           </DialogTitle>
           <DialogDescription>

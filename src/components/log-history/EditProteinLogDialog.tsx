@@ -36,7 +36,7 @@ export function EditProteinLogDialog({ log }: EditProteinLogDialogProps) {
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Beef className="h-6 w-6" />
+            <Beef className="h-6 w-6 text-primary" />
             Edit Protein Log
           </DialogTitle>
           <DialogDescription>

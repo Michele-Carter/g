@@ -63,7 +63,7 @@ export function ShotDoseSummary() {
       <Card className="lg:col-span-2">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <Syringe className="h-5 w-5 text-muted-foreground" />
+            <Syringe className="h-5 w-5 text-primary" />
             Shot Dose Summary
           </CardTitle>
           <CardDescription>
@@ -97,14 +97,14 @@ export function ShotDoseSummary() {
          <Card><CardContent><p>Loading...</p></CardContent></Card>
       ): daysUntilNextShot !== null ? (
         <InfoCard
-            icon={<CalendarClock className="h-6 w-6" />}
+            icon={<CalendarClock className="h-6 w-6 text-primary" />}
             title="Next Shot Due"
             value={`${daysUntilNextShot} day${daysUntilNextShot !== 1 ? 's' : ''}`}
             description="Shots are recommended every 7 days."
         />
       ) : (
         <InfoCard
-            icon={<CalendarClock className="h-6 w-6" />}
+            icon={<CalendarClock className="h-6 w-6 text-primary" />}
             title="Next Shot Due"
             value="N/A"
             description="Log your first shot to start tracking."

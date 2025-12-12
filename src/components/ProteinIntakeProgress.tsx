@@ -55,7 +55,7 @@ export function ProteinIntakeProgress({ showAddButton = false }: { showAddButton
       <CardHeader className="flex flex-row items-center justify-between">
         <div>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <Beef className="h-5 w-5 text-muted-foreground" />
+            <Beef className="h-5 w-5 text-primary" />
             Today's Protein
           </CardTitle>
           <CardDescription>

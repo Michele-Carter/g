@@ -43,7 +43,7 @@ export function WeightSummaryWidgets() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <Dumbbell className="h-5 w-5 text-muted-foreground" />
+            <Dumbbell className="h-5 w-5 text-primary" />
             Starting Weight
           </CardTitle>
         </CardHeader>
@@ -60,7 +60,7 @@ export function WeightSummaryWidgets() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <Weight className="h-5 w-5 text-muted-foreground" />
+            <Weight className="h-5 w-5 text-primary" />
             Current Weight
           </CardTitle>
         </CardHeader>
@@ -77,7 +77,7 @@ export function WeightSummaryWidgets() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <TrendingDown className="h-5 w-5 text-muted-foreground" />
+            <TrendingDown className="h-5 w-5 text-primary" />
             Weight Loss
           </CardTitle>
         </CardHeader>

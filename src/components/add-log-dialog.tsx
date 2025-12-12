@@ -17,37 +17,37 @@ const logTypeDetails = {
   weight: {
     title: 'Log Weight',
     description: 'Add a new weight entry.',
-    icon: <Scale className="h-6 w-6" />,
+    icon: <Scale className="h-6 w-6 text-primary" />,
   },
   protein: {
     title: 'Log Protein',
     description: 'Add a new protein intake entry.',
-    icon: <Beef className="h-6 w-6" />,
+    icon: <Beef className="h-6 w-6 text-primary" />,
   },
   calories: {
     title: 'Log Calories',
     description: 'Add a new calorie intake entry.',
-    icon: <Flame className="h-6 w-6" />,
+    icon: <Flame className="h-6 w-6 text-primary" />,
   },
   measurements: {
     title: 'Log Measurements',
     description: 'Add a new body measurement entry.',
-    icon: <PersonStanding className="h-6 w-6" />,
+    icon: <PersonStanding className="h-6 w-6 text-primary" />,
   },
   photos: {
     title: 'Log Photo',
     description: 'Add a new progress photo.',
-    icon: <Camera className="h-6 w-6" />,
+    icon: <Camera className="h-6 w-6 text-primary" />,
   },
   shots: {
     title: 'Log Shot',
     description: 'Add a new shot entry.',
-    icon: <Syringe className="h-6 w-6" />,
+    icon: <Syringe className="h-6 w-6 text-primary" />,
   },
   water: {
     title: 'Log Water',
     description: 'Add a new water intake entry.',
-    icon: <GlassWater className="h-6 w-6" />,
+    icon: <GlassWater className="h-6 w-6 text-primary" />,
   }
 };
 
@@ -67,7 +67,7 @@ export function AddLogDialog({ logType }: AddLogDialogProps) {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button variant="ghost" size="icon">
-          <PlusCircle className="h-6 w-6" />
+          <PlusCircle className="h-6 w-6 text-primary" />
           <span className="sr-only">Add Log</span>
         </Button>
       </DialogTrigger>

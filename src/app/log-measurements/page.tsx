@@ -7,12 +7,12 @@ import { withAuth } from '@/components/withAuth';
 
 function LogMeasurementsPage() {
   return (
-    <div className="space-y-6">
+    <div className="space-y-6">-
       <MeasurementSummaryWidgets />
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <PersonStanding className="h-6 w-6" />
+            <PersonStanding className="h-6 w-6 text-primary" />
             Log New Measurements
           </CardTitle>
         </CardHeader>

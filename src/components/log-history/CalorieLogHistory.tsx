@@ -50,7 +50,7 @@ export function CalorieLogHistory() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Flame className="h-6 w-6" /> Calorie Log History
+          <Flame className="h-6 w-6 text-primary" /> Calorie Log History
         </CardTitle>
         <CardDescription>
           A record of your logged calorie intake.

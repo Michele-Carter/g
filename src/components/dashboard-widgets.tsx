@@ -122,7 +122,7 @@ export function TotalShots() {
       <CardHeader className="flex flex-row items-center justify-between">
         <div className="space-y-1.5">
           <CardTitle className="flex items-center gap-2">
-            <Syringe className="h-6 w-6 text-accent" />
+            <Syringe className="h-6 w-6 text-primary" />
             Total Shots
           </CardTitle>
           <CardDescription>

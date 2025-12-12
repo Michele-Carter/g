@@ -62,7 +62,7 @@ export function WeightLossChart() {
       <CardHeader className="flex flex-row items-center justify-between">
         <div className="space-y-1.5">
           <CardTitle className="flex items-center gap-2">
-            <Scale className="h-6 w-6" /> Weight Progress
+            <Scale className="h-6 w-6 text-primary" /> Weight Progress
           </CardTitle>
           <CardDescription>
             Here is a visual representation of your weight over time.

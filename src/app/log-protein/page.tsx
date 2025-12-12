@@ -13,7 +13,7 @@ function LogProteinPage() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Beef className="h-6 w-6" />
+            <Beef className="h-6 w-6 text-primary" />
             Add New Protein Log
           </CardTitle>
         </CardHeader>

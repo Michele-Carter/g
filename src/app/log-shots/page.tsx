@@ -13,7 +13,7 @@ function LogShotsPage() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Syringe className="h-6 w-6" />
+            <Syringe className="h-6 w-6 text-primary" />
             Add New Log
           </CardTitle>
         </CardHeader>

@@ -50,7 +50,7 @@ export function WaterLogHistory() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <GlassWater className="h-6 w-6" /> Water Log History
+          <GlassWater className="h-6 w-6 text-primary" /> Water Log History
         </CardTitle>
         <CardDescription>A record of your logged water intake.</CardDescription>
       </CardHeader>
