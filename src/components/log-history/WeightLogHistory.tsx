@@ -73,7 +73,7 @@ export function WeightLogHistory() {
             <TableHeader>
               <TableRow>
                 <TableHead>Date</TableHead>
-                <TableHead>Weight (kgs)</TableHead>
+                <TableHead className="whitespace-nowrap">Weight (kgs)</TableHead>
                 <TableHead className="text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
