@@ -41,7 +41,7 @@ export function TotalWeightLost() {
     <Card className="flex flex-col flex-grow">
       <CardHeader className="flex flex-row items-center justify-between">
         <div className="space-y-1.5">
-          <CardTitle className="flex flex-col items-center gap-2 text-lg sm:flex-row">
+          <CardTitle className="flex flex-col items-start gap-2 text-lg sm:flex-row sm:items-center">
             <TrendingDown className="h-6 w-6 text-primary" />
             Total Weight Lost
           </CardTitle>
@@ -114,7 +114,7 @@ export function TotalShots() {
     <Card className="flex flex-col flex-grow">
       <CardHeader className="flex flex-row items-center justify-between">
         <div className="space-y-1.5">
-          <CardTitle className="flex flex-col items-center gap-2 text-lg sm:flex-row">
+          <CardTitle className="flex flex-col items-start gap-2 text-lg sm:flex-row sm:items-center">
             <Syringe className="h-6 w-6 text-primary" />
             Total Shots
           </CardTitle>
