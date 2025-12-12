@@ -18,19 +18,24 @@ export function TotalWeightLost() {
 
   const weightLogsQuery = useMemoFirebase(() => {
     if (!user) return null;
-    return query(collection(firestore, 'users', user.uid, 'weightLogs'));
+    return query(collection(firestore, 'users', user.uid, 'weightLogs'), orderBy('date', 'asc'));
   }, [firestore, user]);
 
   const { data: weightLogs, isLoading } = useCollection<WeightLog>(weightLogsQuery);
 
-  const totalWeightLost = useMemo(() => {
-    if (!weightLogs || weightLogs.length < 2) return 0;
+  const { totalWeightLost, weightLossPercentage } = useMemo(() => {
+    if (!weightLogs || weightLogs.length === 0) {
+      return { totalWeightLost: 0, weightLossPercentage: 0 };
+    }
     
     const sortedLogs = [...weightLogs].sort((a, b) => a.date.toMillis() - b.date.toMillis());
     const initialWeight = sortedLogs[0].weight;
     const currentWeight = sortedLogs[sortedLogs.length - 1].weight;
 
-    return initialWeight - currentWeight;
+    const totalWeightLost = initialWeight - currentWeight;
+    const weightLossPercentage = initialWeight > 0 ? (totalWeightLost / initialWeight) * 100 : 0;
+
+    return { totalWeightLost, weightLossPercentage };
   }, [weightLogs]);
 
   return (
@@ -52,6 +57,9 @@ export function TotalWeightLost() {
         ) : (
           <p className="text-4xl font-bold tracking-tighter">
             {totalWeightLost.toFixed(1)} <span className="text-lg font-medium text-muted-foreground">kgs</span>
+             {totalWeightLost > 0 && (
+                <span className="text-base font-medium text-muted-foreground ml-2">({weightLossPercentage.toFixed(1)}%)</span>
+              )}
           </p>
         )}
       </CardContent>
