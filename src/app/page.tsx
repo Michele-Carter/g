@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Droplets } from 'lucide-react';
+import { WeightLossChart } from '@/components/weight-loss-chart';
 
 export default function Home() {
   const { user, isUserLoading } = useFirebase();
@@ -29,7 +30,7 @@ export default function Home() {
   }
 
   return (
-    <div className="container mx-auto p-4 sm:p-6 lg:p-8">
+    <div className="container mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
@@ -44,6 +45,8 @@ export default function Home() {
           </p>
         </CardContent>
       </Card>
+
+      <WeightLossChart />
     </div>
   );
 }

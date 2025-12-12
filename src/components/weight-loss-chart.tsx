@@ -1,0 +1,137 @@
+'use client';
+
+import { useMemo } from 'react';
+import {
+  collection,
+  query,
+  orderBy,
+  Timestamp,
+  type DocumentData,
+} from 'firebase/firestore';
+import { format } from 'date-fns';
+import { useFirebase, useCollection, useMemoFirebase } from '@/firebase';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  ChartLegend,
+  ChartLegendContent,
+} from '@/components/ui/chart';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
+import { Scale } from 'lucide-react';
+
+type WeightLog = {
+  id: string;
+  date: Timestamp;
+  weight: number;
+};
+
+const chartConfig = {
+  weight: {
+    label: 'Weight (lbs)',
+    color: 'hsl(var(--primary))',
+  },
+};
+
+export function WeightLossChart() {
+  const { firestore, user } = useFirebase();
+
+  const weightLogsQuery = useMemoFirebase(() => {
+    if (!user) return null;
+    return query(
+      collection(firestore, 'users', user.uid, 'weightLogs'),
+      orderBy('date', 'asc')
+    );
+  }, [firestore, user]);
+
+  const {
+    data: weightLogs,
+    isLoading,
+    error,
+  } = useCollection<WeightLog>(weightLogsQuery);
+
+  const chartData = useMemo(() => {
+    if (!weightLogs) return [];
+    return weightLogs.map((log) => ({
+      date: format(log.date.toDate(), 'MMM d'),
+      weight: log.weight,
+    }));
+  }, [weightLogs]);
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <Scale className="h-6 w-6" /> Weight Progress
+        </CardTitle>
+        <CardDescription>
+          Here is a visual representation of your weight over time.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        {isLoading && <p>Loading chart data...</p>}
+        {error && (
+          <p className="text-destructive">
+            Error loading chart data: {error.message}
+          </p>
+        )}
+        {!isLoading && !error && chartData.length === 0 && (
+          <p className="text-muted-foreground">
+            No weight logs found. Add some to see your progress.
+          </p>
+        )}
+        {!isLoading && !error && chartData.length > 0 && (
+          <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
+            <LineChart
+              accessibilityLayer
+              data={chartData}
+              margin={{
+                left: 12,
+                right: 12,
+              }}
+            >
+              <CartesianGrid vertical={false} />
+              <XAxis
+                dataKey="date"
+                tickLine={false}
+                axisLine={false}
+                tickMargin={8}
+                tickFormatter={(value) => value.slice(0, 3)}
+              />
+              <YAxis
+                domain={['dataMin - 5', 'dataMax + 5']}
+                tickLine={false}
+                axisLine={false}
+                tickMargin={8}
+                tickCount={3}
+              />
+              <ChartTooltip
+                cursor={false}
+                content={<ChartTooltipContent indicator="dot" />}
+              />
+              <Line
+                dataKey="weight"
+                type="natural"
+                stroke="var(--color-weight)"
+                strokeWidth={2}
+                dot={{
+                  fill: 'var(--color-weight)',
+                }}
+                activeDot={{
+                  r: 6,
+                }}
+              />
+            </LineChart>
+          </ChartContainer>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
