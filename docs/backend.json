@@ -137,6 +137,22 @@
         }
       },
       "required": ["date", "dose"]
+    },
+    "WaterLog": {
+      "title": "WaterLog",
+      "type": "object",
+      "description": "Represents a log entry for water intake.",
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "volume": {
+          "type": "number",
+          "description": "The volume of water in milliliters (ml)."
+        }
+      },
+      "required": ["date", "volume"]
     }
   },
   "auth": {
@@ -170,6 +186,10 @@
     "/users/{userId}/shotLogs/{shotLogId}": {
       "schema": { "$ref": "#/entities/ShotLog" },
       "description": "Shot logs for a user."
+    },
+    "/users/{userId}/waterLogs/{waterLogId}": {
+      "schema": { "$ref": "#/entities/WaterLog" },
+      "description": "Water logs for a user."
     }
   }
 }

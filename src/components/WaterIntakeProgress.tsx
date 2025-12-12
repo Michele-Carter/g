@@ -1,0 +1,72 @@
+'use client';
+import { useMemo } from 'react';
+import { collection, query, where, Timestamp } from 'firebase/firestore';
+import { useFirebase, useCollection, useMemoFirebase } from '@/firebase';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { Progress } from '@/components/ui/progress';
+import { GlassWater } from 'lucide-react';
+import type { WaterLog } from '@/lib/types';
+import { startOfDay, endOfDay } from 'date-fns';
+
+const DAILY_GOAL_ML = 2000;
+
+export function WaterIntakeProgress() {
+  const { firestore, user } = useFirebase();
+  const today = new Date();
+  const startOfToday = startOfDay(today);
+  const endOfToday = endOfDay(today);
+
+  const waterLogsQuery = useMemoFirebase(() => {
+    if (!user) return null;
+    return query(
+      collection(firestore, 'users', user.uid, 'waterLogs'),
+      where('date', '>=', Timestamp.fromDate(startOfToday)),
+      where('date', '<=', Timestamp.fromDate(endOfToday))
+    );
+  }, [firestore, user, startOfToday, endOfToday]);
+
+  const { data: waterLogs, isLoading } = useCollection<WaterLog>(waterLogsQuery);
+
+  const { totalVolume, percentage } = useMemo(() => {
+    if (!waterLogs) {
+      return { totalVolume: 0, percentage: 0 };
+    }
+    const total = waterLogs.reduce((acc, log) => acc + log.volume, 0);
+    return {
+      totalVolume: total,
+      percentage: (total / DAILY_GOAL_ML) * 100,
+    };
+  }, [waterLogs]);
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2 text-lg">
+          <GlassWater className="h-5 w-5 text-muted-foreground" />
+          Today's Water Intake
+        </CardTitle>
+        <CardDescription>
+          Your progress towards your daily goal of {DAILY_GOAL_ML / 1000}L.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        {isLoading ? (
+          <p>Loading progress...</p>
+        ) : (
+          <div className="space-y-2">
+            <Progress value={percentage} />
+            <p className="text-sm text-right text-muted-foreground">
+              {totalVolume.toLocaleString()} / {DAILY_GOAL_ML.toLocaleString()} ml
+            </p>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}

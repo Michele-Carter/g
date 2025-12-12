@@ -23,6 +23,7 @@ import {
   Trash2,
   User,
   Syringe,
+  GlassWater,
 } from 'lucide-react';
 import { useFirebase } from '@/firebase';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -126,6 +127,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               >
                 <Syringe />
                 Log Shots
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                href="/log-water"
+                isActive={pathname === '/log-water'}
+                tooltip="Log Water"
+              >
+                <GlassWater />
+                Log Water
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>

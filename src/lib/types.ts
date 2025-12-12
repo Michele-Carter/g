@@ -45,6 +45,12 @@ export type ShotLog = {
   dose: number;
 };
 
+export type WaterLog = {
+  id: string;
+  date: Timestamp;
+  volume: number; // in ml
+};
+
 export type ActivityLog = {
   id: string;
   type: 'weight' | 'protein' | 'calories' | 'measurements' | 'photos';

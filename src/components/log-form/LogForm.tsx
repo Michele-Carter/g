@@ -31,6 +31,7 @@ import {
   Camera,
   Upload,
   Syringe,
+  GlassWater,
   Calendar as CalendarIcon,
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
@@ -45,7 +46,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { Calendar } from '@/components/ui/calendar';
-import type { WeightLog, ShotLog } from '@/lib/types';
+import type { WeightLog, ShotLog, WaterLog } from '@/lib/types';
 
 const getLogSchema = (logType: string) => {
   switch (logType) {
@@ -87,6 +88,11 @@ const getLogSchema = (logType: string) => {
       return z.object({
         date: z.date(),
         dose: z.coerce.number().min(0.1, 'Dose is required'),
+      });
+    case 'water':
+      return z.object({
+        date: z.date(),
+        volume: z.coerce.number().min(1, 'Volume is required'),
       });
     default:
       return z.object({});
@@ -130,6 +136,12 @@ const logTypeDetails = {
     icon: <Syringe className="h-6 w-6" />,
     collectionName: 'shotLogs',
   },
+  water: {
+    title: 'Log Water',
+    description: 'Add a new water intake entry.',
+    icon: <GlassWater className="h-6 w-6" />,
+    collectionName: 'waterLogs',
+  },
 };
 
 type LogFormProps = {
@@ -155,7 +167,7 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
       }
     : {
         date: new Date(),
-        ...(['weight', 'protein', 'calories', 'chest', 'waist', 'hips', 'leftUpperArm', 'rightUpperArm', 'leftThigh', 'rightThigh', 'leftCalf', 'rightCalf', 'dose'].reduce(
+        ...(['weight', 'protein', 'calories', 'chest', 'waist', 'hips', 'leftUpperArm', 'rightUpperArm', 'leftThigh', 'rightThigh', 'leftCalf', 'rightCalf', 'dose', 'volume'].reduce(
           (acc, key) => {
             if (formSchema.shape.hasOwnProperty(key)) {
               (acc as any)[key] = '';
@@ -182,7 +194,7 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
     } else {
       form.reset({
         date: new Date(),
-        ...(['weight', 'protein', 'calories', 'chest', 'waist', 'hips', 'leftUpperArm', 'rightUpperArm', 'leftThigh', 'rightThigh', 'leftCalf', 'rightCalf', 'dose'].reduce(
+        ...(['weight', 'protein', 'calories', 'chest', 'waist', 'hips', 'leftUpperArm', 'rightUpperArm', 'leftThigh', 'rightThigh', 'leftCalf', 'rightCalf', 'dose', 'volume'].reduce(
           (acc, key) => {
             if (formSchema.shape.hasOwnProperty(key)) {
               (acc as any)[key] = '';
@@ -275,7 +287,7 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
             title: 'Log Added',
             description: 'Your entry has been saved successfully.',
           });
-          form.reset({ date: new Date(), ...(['weight', 'dose', 'chest', 'waist', 'hips', 'leftUpperArm', 'rightUpperArm', 'leftThigh', 'rightThigh', 'leftCalf', 'rightCalf'].reduce((acc, key) => ({...acc, [key]: ''}), {})) } as any);
+          form.reset({ date: new Date(), ...(['weight', 'dose', 'chest', 'waist', 'hips', 'leftUpperArm', 'rightUpperArm', 'leftThigh', 'rightThigh', 'leftCalf', 'rightCalf', 'volume'].reduce((acc, key) => ({...acc, [key]: ''}), {})) } as any);
         }
 
 
@@ -583,6 +595,21 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
                 <FormLabel>Dose (e.g., mg or ml)</FormLabel>
                 <FormControl>
                   <Input type="number" step="0.1" {...field} value={field.value || ''} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        )}
+        {logType === 'water' && (
+          <FormField
+            control={form.control}
+            name="volume"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Volume (ml)</FormLabel>
+                <FormControl>
+                  <Input type="number" step="50" {...field} value={field.value || ''} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
