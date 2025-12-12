@@ -44,7 +44,6 @@ export function DatePickerWithMonth({
           mode="single"
           selected={date}
           onSelect={(d) => {
-            if (!d) return;
             setDate(d);
             setOpen(false);
           }}
