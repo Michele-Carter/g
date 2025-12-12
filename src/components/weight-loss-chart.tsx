@@ -6,7 +6,6 @@ import {
   query,
   orderBy,
   Timestamp,
-  type DocumentData,
 } from 'firebase/firestore';
 import { format } from 'date-fns';
 import { useFirebase, useCollection, useMemoFirebase } from '@/firebase';
@@ -21,11 +20,10 @@ import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
-  ChartLegend,
-  ChartLegendContent,
 } from '@/components/ui/chart';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
-import { Scale } from 'lucide-react';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid } from 'recharts';
+import { PlusCircle, Scale } from 'lucide-react';
+import { AddLogDialog } from './add-log-dialog';
 
 type WeightLog = {
   id: string;
@@ -67,13 +65,16 @@ export function WeightLossChart() {
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <Scale className="h-6 w-6" /> Weight Progress
-        </CardTitle>
-        <CardDescription>
-          Here is a visual representation of your weight over time.
-        </CardDescription>
+      <CardHeader className="flex flex-row items-center justify-between">
+        <div className="space-y-1.5">
+          <CardTitle className="flex items-center gap-2">
+            <Scale className="h-6 w-6" /> Weight Progress
+          </CardTitle>
+          <CardDescription>
+            Here is a visual representation of your weight over time.
+          </CardDescription>
+        </div>
+        <AddLogDialog logType="weight" />
       </CardHeader>
       <CardContent>
         {isLoading && <p>Loading chart data...</p>}
@@ -83,54 +84,62 @@ export function WeightLossChart() {
           </p>
         )}
         {!isLoading && !error && chartData.length === 0 && (
-          <p className="text-muted-foreground">
-            No weight logs found. Add some to see your progress.
-          </p>
+          <div className="flex flex-col items-center justify-center h-48 text-center">
+            <p className="text-muted-foreground">
+              No weight logs found.
+            </p>
+            <p className="text-muted-foreground">Click the '+' button to add your first entry.</p>
+          </div>
         )}
-        {!isLoading && !error && chartData.length > 0 && (
-          <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
-            <LineChart
-              accessibilityLayer
-              data={chartData}
-              margin={{
-                left: 12,
-                right: 12,
-              }}
+        {!isLoading &&
+          !error &&
+          chartData.length > 0 && (
+            <ChartContainer
+              config={chartConfig}
+              className="min-h-[200px] w-full"
             >
-              <CartesianGrid vertical={false} />
-              <XAxis
-                dataKey="date"
-                tickLine={false}
-                axisLine={false}
-                tickMargin={8}
-                tickFormatter={(value) => value.slice(0, 3)}
-              />
-              <YAxis
-                domain={['dataMin - 5', 'dataMax + 5']}
-                tickLine={false}
-                axisLine={false}
-                tickMargin={8}
-                tickCount={3}
-              />
-              <ChartTooltip
-                cursor={false}
-                content={<ChartTooltipContent indicator="dot" />}
-              />
-              <Line
-                dataKey="weight"
-                type="natural"
-                stroke="var(--color-weight)"
-                strokeWidth={2}
-                dot={{
-                  fill: 'var(--color-weight)',
+              <LineChart
+                accessibilityLayer
+                data={chartData}
+                margin={{
+                  left: 12,
+                  right: 12,
                 }}
-                activeDot={{
-                  r: 6,
-                }}
-              />
-            </LineChart>
-          </ChartContainer>
-        )}
+              >
+                <CartesianGrid vertical={false} />
+                <XAxis
+                  dataKey="date"
+                  tickLine={false}
+                  axisLine={false}
+                  tickMargin={8}
+                  tickFormatter={(value) => value.slice(0, 3)}
+                />
+                <YAxis
+                  domain={['dataMin - 5', 'dataMax + 5']}
+                  tickLine={false}
+                  axisLine={false}
+                  tickMargin={8}
+                  tickCount={3}
+                />
+                <ChartTooltip
+                  cursor={false}
+                  content={<ChartTooltipContent indicator="dot" />}
+                />
+                <Line
+                  dataKey="weight"
+                  type="natural"
+                  stroke="var(--color-weight)"
+                  strokeWidth={2}
+                  dot={{
+                    fill: 'var(--color-weight)',
+                  }}
+                  activeDot={{
+                    r: 6,
+                  }}
+                />
+              </LineChart>
+            </ChartContainer>
+          )}
       </CardContent>
     </Card>
   );
