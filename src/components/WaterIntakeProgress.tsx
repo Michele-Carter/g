@@ -53,7 +53,7 @@ export function WaterIntakeProgress({ showAddButton = false }: { showAddButton?:
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
         <div>
-          <CardTitle className="flex items-center gap-2 text-lg">
+          <CardTitle className="flex items-center gap-2">
             <GlassWater className="h-5 w-5 text-primary" />
             Today's Water
           </CardTitle>
@@ -66,7 +66,7 @@ export function WaterIntakeProgress({ showAddButton = false }: { showAddButton?:
         ) : (
           <div className="space-y-2">
             <Progress value={percentage} />
-            <p className="text-sm text-right text-muted-foreground">
+            <p className="text-xs sm:text-sm text-right text-muted-foreground">
               {totalVolume.toLocaleString()} / {DAILY_GOAL_ML.toLocaleString()} ml
             </p>
           </div>

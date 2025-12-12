@@ -71,7 +71,7 @@ export function WaterLogHistory() {
             <TableHeader>
               <TableRow>
                 <TableHead>Date</TableHead>
-                <TableHead>Volume (ml)</TableHead>
+                <TableHead className="text-center">Volume (ml)</TableHead>
                 <TableHead className="text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
@@ -79,10 +79,12 @@ export function WaterLogHistory() {
               {sortedLogs.map((log) => (
                 <TableRow key={log.id}>
                   <TableCell>{format(log.date.toDate(), 'PPP')}</TableCell>
-                  <TableCell>{log.volume.toLocaleString()}</TableCell>
-                  <TableCell className="text-right space-x-2">
-                    <EditWaterLogDialog log={log} />
-                    <DeleteWaterLogDialog log={log} />
+                  <TableCell className="text-center">{log.volume.toLocaleString()}</TableCell>
+                  <TableCell className="text-right">
+                    <div className="flex items-center justify-end">
+                      <EditWaterLogDialog log={log} />
+                      <DeleteWaterLogDialog log={log} />
+                    </div>
                   </TableCell>
                 </TableRow>
               ))}
