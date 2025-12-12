@@ -27,7 +27,6 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { DatePickerWithMonth } from '@/components/ui/date-picker-with-month';
 import { useToast } from '@/hooks/use-toast';
 import {
   Scale,
@@ -37,10 +36,15 @@ import {
   Camera,
   Upload,
   Syringe,
+  Calendar as CalendarIcon,
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState, useTransition, useEffect } from 'react';
 import { getStorage, ref, uploadString, getDownloadURL } from 'firebase/storage';
+import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover';
+import { cn } from '@/lib/utils';
+import { format } from 'date-fns';
+import { Calendar } from '../ui/calendar';
 
 const getLogSchema = (logType: string) => {
   switch (logType) {
@@ -138,9 +142,9 @@ export function LogForm({ logType }: LogFormProps) {
   const form = useForm<FormSchemaType>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      date: undefined,
+      date: new Date(),
       ...(['weight', 'protein', 'calories', 'neck', 'waist', 'hips', 'dose'].reduce((acc, key) => {
-        if(formSchema.shape[key as keyof FormSchemaType]) {
+        if(formSchema.shape.hasOwnProperty(key)) {
           (acc as any)[key] = '';
         }
         return acc;
@@ -149,10 +153,18 @@ export function LogForm({ logType }: LogFormProps) {
     }
   });
 
-  // Set the date value on the client side to avoid hydration mismatch
   useEffect(() => {
-    form.setValue('date', new Date());
-  }, [form]);
+    form.reset({
+      date: new Date(),
+      ...(['weight', 'protein', 'calories', 'neck', 'waist', 'hips', 'dose'].reduce((acc, key) => {
+        if(formSchema.shape.hasOwnProperty(key)) {
+          (acc as any)[key] = '';
+        }
+        return acc;
+      }, {})),
+       ...(logType === 'photos' ? { photo: null, notes: '' } : {})
+    });
+  }, [logType, form]);
 
   const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -238,12 +250,40 @@ export function LogForm({ logType }: LogFormProps) {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Date</FormLabel>
-                  <FormControl>
-                    <DatePickerWithMonth
-                      date={field.value}
-                      setDate={field.onChange}
-                    />
-                  </FormControl>
+                   <Popover>
+                    <PopoverTrigger asChild>
+                      <FormControl>
+                        <Button
+                          variant={'outline'}
+                          className={cn(
+                            'w-full justify-start text-left font-normal',
+                            !field.value && 'text-muted-foreground'
+                          )}
+                        >
+                          <CalendarIcon className="mr-2 h-4 w-4" />
+                          {field.value ? (
+                            format(field.value, 'PPP')
+                          ) : (
+                            <span>Pick a date</span>
+                          )}
+                        </Button>
+                      </FormControl>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                      <Calendar
+                        mode="single"
+                        selected={field.value}
+                        onSelect={field.onChange}
+                        disabled={(date) =>
+                          date > new Date() || date < new Date('1900-01-01')
+                        }
+                        captionLayout="dropdown-nav"
+                        fromYear={2020}
+                        toYear={new Date().getFullYear() + 5}
+                        initialFocus
+                      />
+                    </PopoverContent>
+                  </Popover>
                   <FormMessage />
                 </FormItem>
               )}

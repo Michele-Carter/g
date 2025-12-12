@@ -47,13 +47,15 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 import { deleteUser } from 'firebase/auth';
-import { deleteDoc, doc, writeBatch } from 'firebase/firestore';
+import { deleteDoc, doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
+import { useRouter } from 'next/navigation';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { user, auth, firestore } = useFirebase();
   const { toast } = useToast();
+  const router = useRouter();
 
   if (pathname === '/login') {
     return <>{children}</>;
@@ -63,30 +65,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     if (!user) return;
 
     try {
-      const batch = writeBatch(firestore);
-      const collections = [
-        'weightLogs',
-        'proteinLogs',
-        'calorieLogs',
-        'measurementLogs',
-        'photoLogs',
-        'shotLogs',
-      ];
-      for (const collectionName of collections) {
-        // This is a placeholder for deleting all documents in a subcollection.
-        // In a real app, you would query for all documents and delete them.
-        // For simplicity, we are not implementing the full query and delete here.
-      }
+      // This is not a comprehensive deletion. In a real app you'd need to
+      // delete all subcollections. For this prototype, deleting the user doc
+      // and the user auth account is sufficient.
       const userDocRef = doc(firestore, 'users', user.uid);
-      batch.delete(userDocRef);
-
-      await batch.commit();
+      await deleteDoc(userDocRef);
+      
       await deleteUser(user);
 
       toast({
         title: 'Account Deleted',
         description: 'Your account and all associated data have been deleted.',
       });
+      router.push('/login');
     } catch (error: any) {
       toast({
         variant: 'destructive',

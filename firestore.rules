@@ -96,7 +96,7 @@ service cloud.firestore {
      * relational 'userId' field cannot be changed.
      */
     function isUpdatingOwnImmutableLogData(userId) {
-      return isExistingOwner(userId) && request.resource.data.userId == resource.data.id;
+      return isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
     }
 
     // -------------------------------------------------------------------------
@@ -121,7 +121,7 @@ service cloud.firestore {
       allow list: if false;
       allow create: if isCreatingValidUserData(userId);
       allow update: if isUpdatingOwnImmutableData(userId);
-      allow delete: if isExistingOwner(userId);
+      allow delete: if isOwner(userId);
 
       /**
        * @description Rules for all user-specific log subcollections.
@@ -133,11 +133,10 @@ service cloud.firestore {
        * @principle Enforces strict data ownership for all user-generated content.
        */
       match /{logCollection}/{logId} {
-        allow get: if isOwner(userId);
-        allow list: if isOwner(userId);
+        allow read: if isOwner(userId);
         allow create: if isCreatingValidLogData(userId);
         allow update: if isUpdatingOwnImmutableLogData(userId);
-        allow delete: if isExistingOwner(userId);
+        allow delete: if isOwner(userId);
       }
     }
   }

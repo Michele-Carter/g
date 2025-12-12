@@ -10,6 +10,7 @@ import {
   signInWithRedirect,
   GoogleAuthProvider,
   updateProfile,
+  getRedirectResult,
 } from 'firebase/auth';
 import { useAuth, useFirebase } from '@/firebase';
 import { useRouter } from 'next/navigation';
@@ -33,7 +34,7 @@ import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Chrome } from 'lucide-react';
-import { doc, setDoc } from 'firebase/firestore';
+import { doc, setDoc, getDoc } from 'firebase/firestore';
 
 const signUpSchema = z.object({
   firstName: z.string().min(1, 'First name is required'),
@@ -75,6 +76,40 @@ export function AuthForm() {
       router.push('/');
     }
   }, [user, isUserLoading, router]);
+
+  useEffect(() => {
+    startTransition(async () => {
+      try {
+        const result = await getRedirectResult(auth);
+        if (result && result.user) {
+          const user = result.user;
+          const userDocRef = doc(firestore, 'users', user.uid);
+          const userDoc = await getDoc(userDocRef);
+
+          if (!userDoc.exists()) {
+            const [firstName, ...lastNameParts] = (user.displayName || '').split(' ');
+            await setDoc(userDocRef, {
+              id: user.uid,
+              email: user.email,
+              firstName: firstName || '',
+              lastName: lastNameParts.join(' ') || '',
+              dateJoined: new Date().toISOString(),
+            });
+          }
+          toast({ title: 'Sign In Successful' });
+          router.push('/');
+        }
+      } catch (error: any) {
+        if (error.code !== 'auth/no-redirect-operation') {
+          toast({
+            variant: 'destructive',
+            title: 'Google Sign-In Failed',
+            description: error.message,
+          });
+        }
+      }
+    });
+  }, [auth, firestore, router, toast]);
 
   const handleLogin = (values: z.infer<typeof loginSchema>) => {
     startTransition(async () => {

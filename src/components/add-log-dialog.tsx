@@ -41,7 +41,6 @@ import {
   Calendar as CalendarIcon,
 } from 'lucide-react';
 import { useState, useTransition, useEffect } from 'react';
-import { getStorage, ref, uploadString, getDownloadURL } from 'firebase/storage';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
@@ -105,7 +104,6 @@ type AddLogDialogProps = {
 
 export function AddLogDialog({ logType }: AddLogDialogProps) {
   const [open, setOpen] = useState(false);
-  const [calendarOpen, setCalendarOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
   const { firestore, user } = useFirebase();
   const { toast } = useToast();
@@ -115,6 +113,10 @@ export function AddLogDialog({ logType }: AddLogDialogProps) {
 
   const form = useForm<FormSchemaType>({
     resolver: zodResolver(formSchema),
+    defaultValues: {
+      date: new Date(),
+      weight: '' as any,
+    },
   });
 
   useEffect(() => {
@@ -151,9 +153,7 @@ export function AddLogDialog({ logType }: AddLogDialogProps) {
           user.uid,
           logTypeDetails[logType].collectionName
         );
-        addDoc(collectionRef, dataToSave).catch(error => {
-          console.error("Error adding document: ", error)
-        });
+        await addDoc(collectionRef, dataToSave);
         toast({
           title: 'Log Added',
           description: 'Your entry has been saved successfully.',
@@ -197,7 +197,7 @@ export function AddLogDialog({ logType }: AddLogDialogProps) {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Date</FormLabel>
-                  <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
+                  <Popover>
                     <PopoverTrigger asChild>
                       <FormControl>
                         <Button
@@ -216,16 +216,13 @@ export function AddLogDialog({ logType }: AddLogDialogProps) {
                       <Calendar
                         mode="single"
                         selected={field.value}
-                        onSelect={(date) => {
-                          field.onChange(date);
-                          setCalendarOpen(false);
-                        }}
+                        onSelect={field.onChange}
                         disabled={(date) =>
                           date > new Date() || date < new Date('1900-01-01')
                         }
                         captionLayout="dropdown-nav"
                         fromYear={2020}
-                        toYear={2030}
+                        toYear={new Date().getFullYear() + 5}
                         initialFocus
                       />
                     </PopoverContent>
