@@ -54,6 +54,10 @@ export function AddLogDialog({ logType }: AddLogDialogProps) {
   const [open, setOpen] = useState(false);
   const details = logTypeDetails[logType];
 
+  const handleSave = () => {
+    setOpen(false);
+  }
+
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
@@ -70,7 +74,7 @@ export function AddLogDialog({ logType }: AddLogDialogProps) {
           </DialogTitle>
           <DialogDescription>{details.description}</DialogDescription>
         </DialogHeader>
-        <LogForm logType={logType} onSave={() => setOpen(false)} />
+        <LogForm logType={logType} onSave={handleSave} />
       </DialogContent>
     </Dialog>
   );
