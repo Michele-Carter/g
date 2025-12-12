@@ -24,6 +24,11 @@ export function DatePickerWithMonth({
 }) {
   const [open, setOpen] = React.useState(false);
 
+  const handleDateSelect = (selectedDate?: Date) => {
+    setDate(selectedDate);
+    setOpen(false);
+  };
+
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
@@ -43,13 +48,11 @@ export function DatePickerWithMonth({
         <Calendar
           mode="single"
           selected={date}
-          onSelect={(d) => {
-            setDate(d);
-            setOpen(false);
-          }}
+          onSelect={handleDateSelect}
           captionLayout="dropdown-nav"
           fromYear={2020}
           toYear={2030}
+          initialFocus
         />
       </PopoverContent>
     </Popover>
