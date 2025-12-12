@@ -50,7 +50,7 @@ export function ShotLogHistory() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Syringe className="h-6 w-6" /> Shot Log
+          <Syringe className="h-6 w-6" /> Shot History
         </CardTitle>
         <CardDescription>A record of your logged shots.</CardDescription>
       </CardHeader>
