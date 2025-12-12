@@ -73,7 +73,7 @@ export function WeightLogHistory() {
             <TableHeader>
               <TableRow>
                 <TableHead>Date</TableHead>
-                <TableHead className="whitespace-nowrap">Weight (kgs)</TableHead>
+                <TableHead className="whitespace-nowrap text-center">Weight (kgs)</TableHead>
                 <TableHead className="text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
@@ -81,7 +81,7 @@ export function WeightLogHistory() {
               {sortedLogs.map((log) => (
                 <TableRow key={log.id}>
                   <TableCell>{format(log.date.toDate(), 'PPP')}</TableCell>
-                  <TableCell>{log.weight.toFixed(1)}</TableCell>
+                  <TableCell className="text-center">{log.weight.toFixed(1)}</TableCell>
                   <TableCell className="text-right space-x-2">
                     <EditWeightLogDialog log={log} />
                     <DeleteWeightLogDialog log={log} />
