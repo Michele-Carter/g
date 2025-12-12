@@ -12,13 +12,6 @@ import {
 import { useFirebase } from '@/firebase';
 import { Button } from '@/components/ui/button';
 import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from '@/components/ui/card';
-import {
   Form,
   FormControl,
   FormField,
@@ -40,7 +33,12 @@ import {
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState, useTransition, useEffect } from 'react';
-import { getStorage, ref, uploadString, getDownloadURL } from 'firebase/storage';
+import {
+  getStorage,
+  ref,
+  uploadString,
+  getDownloadURL,
+} from 'firebase/storage';
 import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
@@ -71,9 +69,9 @@ const getLogSchema = (logType: string) => {
         hips: z.coerce.number().min(1, 'Hips measurement is required'),
       });
     case 'photos':
-       return z.object({
+      return z.object({
         date: z.date(),
-        photo: z.any().refine((file) => file, "Photo is required."),
+        photo: z.any().refine((file) => file, 'Photo is required.'),
         notes: z.string().optional(),
       });
     case 'shots':
@@ -127,9 +125,10 @@ const logTypeDetails = {
 
 type LogFormProps = {
   logType: keyof typeof logTypeDetails;
+  onSave?: () => void; // Callback to close dialog
 };
 
-export function LogForm({ logType }: LogFormProps) {
+export function LogForm({ logType, onSave }: LogFormProps) {
   const [isPending, startTransition] = useTransition();
   const { firestore, user } = useFirebase();
   const { toast } = useToast();
@@ -143,26 +142,32 @@ export function LogForm({ logType }: LogFormProps) {
     resolver: zodResolver(formSchema),
     defaultValues: {
       date: new Date(),
-      ...(['weight', 'protein', 'calories', 'neck', 'waist', 'hips', 'dose'].reduce((acc, key) => {
-        if(formSchema.shape.hasOwnProperty(key)) {
-          (acc as any)[key] = '';
-        }
-        return acc;
-      }, {})),
-       ...(logType === 'photos' ? { photo: null, notes: '' } : {})
-    }
+      ...(['weight', 'protein', 'calories', 'neck', 'waist', 'hips', 'dose'].reduce(
+        (acc, key) => {
+          if (formSchema.shape.hasOwnProperty(key)) {
+            (acc as any)[key] = '';
+          }
+          return acc;
+        },
+        {}
+      )),
+      ...(logType === 'photos' ? { photo: null, notes: '' } : {}),
+    },
   });
 
   useEffect(() => {
     form.reset({
       date: new Date(),
-      ...(['weight', 'protein', 'calories', 'neck', 'waist', 'hips', 'dose'].reduce((acc, key) => {
-        if(formSchema.shape.hasOwnProperty(key)) {
-          (acc as any)[key] = '';
-        }
-        return acc;
-      }, {})),
-       ...(logType === 'photos' ? { photo: null, notes: '' } : {})
+      ...(['weight', 'protein', 'calories', 'neck', 'waist', 'hips', 'dose'].reduce(
+        (acc, key) => {
+          if (formSchema.shape.hasOwnProperty(key)) {
+            (acc as any)[key] = '';
+          }
+          return acc;
+        },
+        {}
+      )),
+      ...(logType === 'photos' ? { photo: null, notes: '' } : {}),
     });
   }, [logType, form]);
 
@@ -188,7 +193,7 @@ export function LogForm({ logType }: LogFormProps) {
         });
         return;
       }
-      
+
       let dataToSave: any = {
         ...values,
         date: Timestamp.fromDate(values.date),
@@ -199,8 +204,15 @@ export function LogForm({ logType }: LogFormProps) {
       try {
         if (logType === 'photos' && values.photo) {
           const storage = getStorage();
-          const photoRef = ref(storage, `users/${user.uid}/photos/${new Date().getTime()}`);
-          const uploadResult = await uploadString(photoRef, values.photo, 'data_url');
+          const photoRef = ref(
+            storage,
+            `users/${user.uid}/photos/${new Date().getTime()}`
+          );
+          const uploadResult = await uploadString(
+            photoRef,
+            values.photo,
+            'data_url'
+          );
           const photoUrl = await getDownloadURL(uploadResult.ref);
           dataToSave.photoUrl = photoUrl;
           delete dataToSave.photo;
@@ -212,14 +224,19 @@ export function LogForm({ logType }: LogFormProps) {
           user.uid,
           logTypeDetails[logType].collectionName
         );
-        addDoc(collectionRef, dataToSave).catch(error => {
-          console.error("Error adding document: ", error)
+        addDoc(collectionRef, dataToSave).catch((error) => {
+          console.error('Error adding document: ', error);
         });
         toast({
           title: 'Log Added',
           description: 'Your entry has been saved successfully.',
         });
-        router.push('/');
+
+        if (onSave) {
+          onSave(); // Close the dialog
+        } else {
+          router.push('/'); // Or navigate if it's a full page
+        }
       } catch (error: any) {
         toast({
           variant: 'destructive',
@@ -230,219 +247,226 @@ export function LogForm({ logType }: LogFormProps) {
     });
   };
 
-  const details = logTypeDetails[logType];
-
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          {details.icon}
-          {details.title}
-        </CardTitle>
-        <CardDescription>{details.description}</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+        <FormField
+          control={form.control}
+          name="date"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Date</FormLabel>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <FormControl>
+                    <Button
+                      variant={'outline'}
+                      className={cn(
+                        'w-full justify-start text-left font-normal',
+                        !field.value && 'text-muted-foreground'
+                      )}
+                    >
+                      <CalendarIcon className="mr-2 h-4 w-4" />
+                      {field.value ? (
+                        format(field.value, 'PPP')
+                      ) : (
+                        <span>Pick a date</span>
+                      )}
+                    </Button>
+                  </FormControl>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0" align="start">
+                  <Calendar
+                    mode="single"
+                    selected={field.value}
+                    onSelect={field.onChange}
+                    disabled={(date) =>
+                      date > new Date() || date < new Date('1900-01-01')
+                    }
+                    captionLayout="dropdown-nav"
+                    fromYear={2020}
+                    toYear={new Date().getFullYear() + 5}
+                    initialFocus
+                  />
+                </PopoverContent>
+              </Popover>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        {logType === 'weight' && (
+          <FormField
+            control={form.control}
+            name="weight"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Weight (kgs)</FormLabel>
+                <FormControl>
+                  <Input type="number" step="0.1" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        )}
+        {logType === 'protein' && (
+          <FormField
+            control={form.control}
+            name="protein"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Protein (grams)</FormLabel>
+                <FormControl>
+                  <Input type="number" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        )}
+        {logType === 'calories' && (
+          <FormField
+            control={form.control}
+            name="calories"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Calories</FormLabel>
+                <FormControl>
+                  <Input type="number" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        )}
+        {logType === 'measurements' && (
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <FormField
               control={form.control}
-              name="date"
+              name="neck"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Date</FormLabel>
-                   <Popover>
-                    <PopoverTrigger asChild>
-                      <FormControl>
-                        <Button
-                          variant={'outline'}
-                          className={cn(
-                            'w-full justify-start text-left font-normal',
-                            !field.value && 'text-muted-foreground'
-                          )}
-                        >
-                          <CalendarIcon className="mr-2 h-4 w-4" />
-                          {field.value ? (
-                            format(field.value, 'PPP')
-                          ) : (
-                            <span>Pick a date</span>
-                          )}
-                        </Button>
-                      </FormControl>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0" align="start">
-                      <Calendar
-                        mode="single"
-                        selected={field.value}
-                        onSelect={field.onChange}
-                        disabled={(date) =>
-                          date > new Date() || date < new Date('1900-01-01')
-                        }
-                        captionLayout="dropdown-nav"
-                        fromYear={2020}
-                        toYear={new Date().getFullYear() + 5}
-                        initialFocus
-                      />
-                    </PopoverContent>
-                  </Popover>
+                  <FormLabel>Neck (in)</FormLabel>
+                  <FormControl>
+                    <Input type="number" step="0.1" {...field} />
+                  </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
-
-            {logType === 'weight' && (
-              <FormField
-                control={form.control}
-                name="weight"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Weight (kgs)</FormLabel>
-                    <FormControl>
-                      <Input type="number" step="0.1" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            )}
-            {logType === 'protein' && (
-              <FormField
-                control={form.control}
-                name="protein"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Protein (grams)</FormLabel>
-                    <FormControl>
-                      <Input type="number" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            )}
-            {logType === 'calories' && (
-              <FormField
-                control={form.control}
-                name="calories"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Calories</FormLabel>
-                    <FormControl>
-                      <Input type="number" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            )}
-            {logType === 'measurements' && (
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <FormField
-                  control={form.control}
-                  name="neck"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Neck (in)</FormLabel>
-                      <FormControl>
-                        <Input type="number" step="0.1" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="waist"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Waist (in)</FormLabel>
-                      <FormControl>
-                        <Input type="number" step="0.1" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="hips"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Hips (in)</FormLabel>
-                      <FormControl>
-                        <Input type="number" step="0.1" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
-            )}
-            {logType === 'photos' && (
-              <>
-                <FormField
-                  control={form.control}
-                  name="photo"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Photo</FormLabel>
-                      <FormControl>
-                        <div className="flex items-center justify-center w-full">
-                            <label htmlFor="dropzone-file" className="flex flex-col items-center justify-center w-full h-64 border-2 border-dashed rounded-lg cursor-pointer bg-card hover:bg-secondary">
-                                <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                                    {photoPreview ? (
-                                        <img src={photoPreview} alt="Preview" className="object-cover h-48 w-auto rounded-md"/>
-                                    ) : (
-                                        <>
-                                            <Upload className="w-8 h-8 mb-4 text-muted-foreground"/>
-                                            <p className="mb-2 text-sm text-muted-foreground"><span className="font-semibold">Click to upload</span> or drag and drop</p>
-                                            <p className="text-xs text-muted-foreground">PNG, JPG or GIF (MAX. 800x400px)</p>
-                                        </>
-                                    )}
-                                </div>
-                                <Input id="dropzone-file" type="file" className="hidden" accept="image/*" onChange={handlePhotoChange} />
-                            </label>
+            <FormField
+              control={form.control}
+              name="waist"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Waist (in)</FormLabel>
+                  <FormControl>
+                    <Input type="number" step="0.1" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="hips"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Hips (in)</FormLabel>
+                  <FormControl>
+                    <Input type="number" step="0.1" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+        )}
+        {logType === 'photos' && (
+          <>
+            <FormField
+              control={form.control}
+              name="photo"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Photo</FormLabel>
+                  <FormControl>
+                    <div className="flex items-center justify-center w-full">
+                      <label
+                        htmlFor="dropzone-file"
+                        className="flex flex-col items-center justify-center w-full h-64 border-2 border-dashed rounded-lg cursor-pointer bg-card hover:bg-secondary"
+                      >
+                        <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                          {photoPreview ? (
+                            <img
+                              src={photoPreview}
+                              alt="Preview"
+                              className="object-cover h-48 w-auto rounded-md"
+                            />
+                          ) : (
+                            <>
+                              <Upload className="w-8 h-8 mb-4 text-muted-foreground" />
+                              <p className="mb-2 text-sm text-muted-foreground">
+                                <span className="font-semibold">
+                                  Click to upload
+                                </span>{' '}
+                                or drag and drop
+                              </p>
+                              <p className="text-xs text-muted-foreground">
+                                PNG, JPG or GIF (MAX. 800x400px)
+                              </p>
+                            </>
+                          )}
                         </div>
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                 <FormField
-                  control={form.control}
-                  name="notes"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Notes</FormLabel>
-                      <FormControl>
-                        <Input placeholder="Optional notes..." {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </>
+                        <Input
+                          id="dropzone-file"
+                          type="file"
+                          className="hidden"
+                          accept="image/*"
+                          onChange={handlePhotoChange}
+                        />
+                      </label>
+                    </div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="notes"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Notes</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Optional notes..." {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </>
+        )}
+        {logType === 'shots' && (
+          <FormField
+            control={form.control}
+            name="dose"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Dose (e.g., mg or ml)</FormLabel>
+                <FormControl>
+                  <Input type="number" step="0.1" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
             )}
-            {logType === 'shots' && (
-              <FormField
-                control={form.control}
-                name="dose"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Dose (e.g., mg or ml)</FormLabel>
-                    <FormControl>
-                      <Input type="number" step="0.1" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            )}
-            <Button type="submit" className="w-full" disabled={isPending}>
-              {isPending ? 'Saving...' : 'Save Entry'}
-            </Button>
-          </form>
-        </Form>
-      </CardContent>
-    </Card>
+          />
+        )}
+        <Button type="submit" className="w-full" disabled={isPending}>
+          {isPending ? 'Saving...' : 'Save Entry'}
+        </Button>
+      </form>
+    </Form>
   );
 }
