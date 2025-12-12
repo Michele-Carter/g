@@ -8,6 +8,8 @@ import {
   collection,
   serverTimestamp,
   Timestamp,
+  doc,
+  updateDoc,
 } from 'firebase/firestore';
 import { useFirebase } from '@/firebase';
 import { Button } from '@/components/ui/button';
@@ -43,6 +45,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { Calendar } from '@/components/ui/calendar';
+import type { WeightLog } from '@/lib/types';
 
 const getLogSchema = (logType: string) => {
   switch (logType) {
@@ -125,10 +128,11 @@ const logTypeDetails = {
 
 type LogFormProps = {
   logType: keyof typeof logTypeDetails;
-  onSave?: () => void; // Callback to close dialog
+  onSave?: () => void;
+  logToEdit?: WeightLog;
 };
 
-export function LogForm({ logType, onSave }: LogFormProps) {
+export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
   const [isPending, startTransition] = useTransition();
   const { firestore, user } = useFirebase();
   const { toast } = useToast();
@@ -138,38 +142,53 @@ export function LogForm({ logType, onSave }: LogFormProps) {
   const formSchema = getLogSchema(logType);
   type FormSchemaType = z.infer<typeof formSchema>;
 
+  const defaultValues: Partial<FormSchemaType> = logToEdit
+    ? {
+        date: logToEdit.date.toDate(),
+        weight: logToEdit.weight,
+      }
+    : {
+        date: new Date(),
+        ...(['weight', 'protein', 'calories', 'neck', 'waist', 'hips', 'dose'].reduce(
+          (acc, key) => {
+            if (formSchema.shape.hasOwnProperty(key)) {
+              (acc as any)[key] = '';
+            }
+            return acc;
+          },
+          {}
+        )),
+        ...(logType === 'photos' ? { photo: null, notes: '' } : {}),
+      };
+
+
   const form = useForm<FormSchemaType>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      date: new Date(),
-      ...(['weight', 'protein', 'calories', 'neck', 'waist', 'hips', 'dose'].reduce(
-        (acc, key) => {
-          if (formSchema.shape.hasOwnProperty(key)) {
-            (acc as any)[key] = '';
-          }
-          return acc;
-        },
-        {}
-      )),
-      ...(logType === 'photos' ? { photo: null, notes: '' } : {}),
-    },
+    defaultValues: defaultValues as any,
   });
 
   useEffect(() => {
-    form.reset({
-      date: new Date(),
-      ...(['weight', 'protein', 'calories', 'neck', 'waist', 'hips', 'dose'].reduce(
-        (acc, key) => {
-          if (formSchema.shape.hasOwnProperty(key)) {
-            (acc as any)[key] = '';
-          }
-          return acc;
-        },
-        {}
-      )),
-      ...(logType === 'photos' ? { photo: null, notes: '' } : {}),
-    });
-  }, [logType, form]);
+     if (logToEdit) {
+      form.reset({
+        date: logToEdit.date.toDate(),
+        weight: logToEdit.weight,
+      });
+    } else {
+      form.reset({
+        date: new Date(),
+        ...(['weight', 'protein', 'calories', 'neck', 'waist', 'hips', 'dose'].reduce(
+          (acc, key) => {
+            if (formSchema.shape.hasOwnProperty(key)) {
+              (acc as any)[key] = '';
+            }
+            return acc;
+          },
+          {}
+        )),
+        ...(logType === 'photos' ? { photo: null, notes: '' } : {}),
+      } as any);
+    }
+  }, [logType, form, logToEdit]);
 
   const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -197,12 +216,18 @@ export function LogForm({ logType, onSave }: LogFormProps) {
       let dataToSave: any = {
         ...values,
         date: Timestamp.fromDate(values.date),
-        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
         userId: user.uid,
       };
+      
+      if (!logToEdit) {
+        dataToSave.createdAt = serverTimestamp();
+      }
+
 
       try {
         if (logType === 'photos' && values.photo) {
+          // This part is unchanged for editing for now, assumes new photo upload on edit
           const storage = getStorage();
           const photoRef = ref(
             storage,
@@ -218,22 +243,41 @@ export function LogForm({ logType, onSave }: LogFormProps) {
           delete dataToSave.photo;
         }
 
-        const collectionRef = collection(
-          firestore,
-          'users',
-          user.uid,
-          logTypeDetails[logType].collectionName
-        );
-        await addDoc(collectionRef, dataToSave);
-        toast({
-          title: 'Log Added',
-          description: 'Your entry has been saved successfully.',
-        });
+        if (logToEdit && logToEdit.id) {
+           const docRef = doc(
+            firestore,
+            'users',
+            user.uid,
+            logTypeDetails[logType].collectionName,
+            logToEdit.id
+          );
+          await updateDoc(docRef, dataToSave);
+           toast({
+            title: 'Log Updated',
+            description: 'Your entry has been updated successfully.',
+          });
+
+        } else {
+          const collectionRef = collection(
+            firestore,
+            'users',
+            user.uid,
+            logTypeDetails[logType].collectionName
+          );
+          await addDoc(collectionRef, dataToSave);
+          toast({
+            title: 'Log Added',
+            description: 'Your entry has been saved successfully.',
+          });
+          form.reset({ date: new Date(), weight: '' } as any);
+        }
+
 
         if (onSave) {
           onSave(); // Close the dialog
-        } else {
-          router.push('/'); // Or navigate if it's a full page
+        } else if (!logToEdit) {
+           // Don't redirect on edit, only on new log from dedicated page
+          // router.push('/'); 
         }
       } catch (error: any) {
         toast({
@@ -301,7 +345,7 @@ export function LogForm({ logType, onSave }: LogFormProps) {
               <FormItem>
                 <FormLabel>Weight (kgs)</FormLabel>
                 <FormControl>
-                  <Input type="number" step="0.1" {...field} />
+                  <Input type="number" step="0.1" {...field} value={field.value || ''} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -462,7 +506,7 @@ export function LogForm({ logType, onSave }: LogFormProps) {
           />
         )}
         <Button type="submit" className="w-full" disabled={isPending}>
-          {isPending ? 'Saving...' : 'Save Entry'}
+          {isPending ? 'Saving...' : logToEdit ? 'Save Changes' : 'Save Entry'}
         </Button>
       </form>
     </Form>

@@ -1,7 +1,7 @@
 import { Timestamp } from "firebase/firestore";
 
 export type WeightLog = {
-  id?: string;
+  id: string;
   date: Timestamp;
   weight: number;
 };
