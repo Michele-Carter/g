@@ -41,7 +41,7 @@ export function TotalWeightLost() {
     <Card className="flex flex-col flex-grow">
       <CardHeader className="flex flex-row items-center justify-between">
         <div className="space-y-1.5">
-          <CardTitle className="flex items-center gap-2 text-lg">
+          <CardTitle className="flex flex-col items-center gap-2 text-lg sm:flex-row">
             <TrendingDown className="h-6 w-6 text-primary" />
             Total Weight Lost
           </CardTitle>
@@ -80,7 +80,8 @@ export function TotalShots() {
     }
     const lastShotDate = shotLogs[0].date.toDate();
     const nextShotDate = addDays(lastShotDate, 7);
-    return differenceInDays(nextShotDate, new Date());
+    const diff = differenceInDays(nextShotDate, new Date());
+    return diff < 0 ? diff : Math.max(0, diff);
   }, [shotLogs]);
   
   const DueDateText = () => {
@@ -113,7 +114,7 @@ export function TotalShots() {
     <Card className="flex flex-col flex-grow">
       <CardHeader className="flex flex-row items-center justify-between">
         <div className="space-y-1.5">
-          <CardTitle className="flex items-center gap-2 text-lg">
+          <CardTitle className="flex flex-col items-center gap-2 text-lg sm:flex-row">
             <Syringe className="h-6 w-6 text-primary" />
             Total Shots
           </CardTitle>
