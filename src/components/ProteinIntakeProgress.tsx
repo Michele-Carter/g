@@ -18,9 +18,14 @@ const DAILY_GOAL_GRAMS = 100;
 
 export function ProteinIntakeProgress() {
   const { firestore, user } = useFirebase();
-  const today = new Date();
-  const startOfToday = startOfDay(today);
-  const endOfToday = endOfDay(today);
+
+  const { startOfToday, endOfToday } = useMemo(() => {
+    const today = new Date();
+    return {
+      startOfToday: startOfDay(today),
+      endOfToday: endOfDay(today),
+    };
+  }, []);
 
   const proteinLogsQuery = useMemoFirebase(() => {
     if (!user) return null;
