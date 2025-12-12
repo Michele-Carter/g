@@ -129,7 +129,6 @@ export function WeightLossChart() {
                 />
                 <Line
                   dataKey="weight"
-                  type="natural"
                   stroke="url(#colorWeight)"
                   strokeWidth={3}
                   dot={{
