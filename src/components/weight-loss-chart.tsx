@@ -35,7 +35,7 @@ type WeightLog = {
 
 const chartConfig = {
   weight: {
-    label: 'Weight (lbs)',
+    label: 'Weight (kgs)',
     color: 'hsl(var(--primary))',
   },
 };
@@ -135,3 +135,5 @@ export function WeightLossChart() {
     </Card>
   );
 }
+
+    

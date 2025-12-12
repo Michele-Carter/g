@@ -243,7 +243,7 @@ export function LogForm({ logType }: LogFormProps) {
                 name="weight"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Weight (lbs)</FormLabel>
+                    <FormLabel>Weight (kgs)</FormLabel>
                     <FormControl>
                       <Input type="number" step="0.1" {...field} />
                     </FormControl>
@@ -379,3 +379,5 @@ export function LogForm({ logType }: LogFormProps) {
     </Card>
   );
 }
+
+    
