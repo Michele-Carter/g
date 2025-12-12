@@ -41,7 +41,7 @@ export function WeightSummaryWidgets() {
     <div className="grid grid-cols-3 gap-2 sm:gap-6">
       <Card>
         <CardHeader>
-          <CardTitle className="flex flex-col items-start gap-2 text-lg sm:flex-row sm:items-center">
+          <CardTitle className="flex flex-col items-start gap-2 text-lg sm:flex-row sm:items-center sm:text-lg">
             <Dumbbell className="h-5 w-5 text-primary" />
             Starting
           </CardTitle>
@@ -58,7 +58,7 @@ export function WeightSummaryWidgets() {
       </Card>
       <Card>
         <CardHeader>
-          <CardTitle className="flex flex-col items-start gap-2 text-lg sm:flex-row sm:items-center">
+          <CardTitle className="flex flex-col items-start gap-2 text-lg sm:flex-row sm:items-center sm:text-lg">
             <Weight className="h-5 w-5 text-primary" />
             Current
           </CardTitle>
@@ -75,7 +75,7 @@ export function WeightSummaryWidgets() {
       </Card>
       <Card>
         <CardHeader>
-          <CardTitle className="flex flex-col items-start gap-2 text-lg sm:flex-row sm:items-center">
+          <CardTitle className="flex flex-col items-start gap-2 text-lg sm:flex-row sm:items-center sm:text-lg">
             <TrendingDown className="h-5 w-5 text-primary" />
             Loss
           </CardTitle>
