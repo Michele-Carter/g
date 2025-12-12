@@ -21,14 +21,25 @@ function Calendar({
   className,
   classNames,
   showOutsideDays = true,
+  month: Pmonth,
+  onMonthChange: PonMonthChange,
   ...props
 }: CalendarProps) {
+  const [month, setMonth] = React.useState(Pmonth || new Date())
+
+  const handleMonthChange = (newMonth: Date) => {
+    setMonth(newMonth)
+    PonMonthChange?.(newMonth)
+  }
+
   return (
     <DayPicker
       showOutsideDays={showOutsideDays}
       captionLayout="dropdown-buttons"
       fromYear={1900}
       toYear={2100}
+      month={month}
+      onMonthChange={handleMonthChange}
       className={cn("p-3", className)}
       classNames={{
         /* ---------- Layout ---------- */
@@ -39,15 +50,15 @@ function Calendar({
         caption: "flex justify-center relative items-center pt-1",
         caption_label: "text-sm font-medium hidden",
         dropdown_container: "inline-flex items-center gap-2",
-        nav: "flex items-center absolute w-full justify-between",
+        nav: "flex items-center gap-1",
 
         /* ---------- Nav buttons (v9) ---------- */
         nav_button: cn(
           buttonVariants({ variant: "outline" }),
           "h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100"
         ),
-        nav_button_previous: "left-1",
-        nav_button_next: "right-1",
+        nav_button_previous: "absolute left-1",
+        nav_button_next: "absolute right-1",
         
         /* ---------- Calendar grid (v9) ---------- */
         table: "w-full border-collapse space-y-1",
