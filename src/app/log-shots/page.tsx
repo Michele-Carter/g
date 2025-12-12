@@ -3,10 +3,12 @@ import { LogForm } from '@/components/log-form/LogForm';
 import { ShotLogHistory } from '@/components/log-history/ShotLogHistory';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Syringe } from 'lucide-react';
+import { ShotDoseSummary } from '@/components/ShotDoseSummary';
 
 export default function LogShotsPage() {
   return (
     <div className="space-y-6">
+      <ShotDoseSummary />
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
