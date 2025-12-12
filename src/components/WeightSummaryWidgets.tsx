@@ -5,7 +5,6 @@ import { useFirebase, useCollection, useMemoFirebase } from '@/firebase';
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
@@ -39,20 +38,20 @@ export function WeightSummaryWidgets() {
   }, [weightLogs]);
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+    <div className="grid grid-cols-3 gap-2 sm:gap-6">
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
             <Dumbbell className="h-5 w-5 text-primary" />
-            Starting Weight
+            Starting
           </CardTitle>
         </CardHeader>
         <CardContent>
           {isLoading ? (
-            <p className="text-2xl font-bold">Loading...</p>
+            <p className="text-lg font-bold">...</p>
           ) : (
-            <p className="text-xl sm:text-2xl font-bold tracking-tighter">
-              {startingWeight.toFixed(1)} <span className="text-base font-medium text-muted-foreground">kgs</span>
+            <p className="text-lg font-bold tracking-tighter">
+              {startingWeight.toFixed(1)} <span className="text-xs font-medium text-muted-foreground">kgs</span>
             </p>
           )}
         </CardContent>
@@ -61,15 +60,15 @@ export function WeightSummaryWidgets() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
             <Weight className="h-5 w-5 text-primary" />
-            Current Weight
+            Current
           </CardTitle>
         </CardHeader>
         <CardContent>
           {isLoading ? (
-            <p className="text-2xl font-bold">Loading...</p>
+            <p className="text-lg font-bold">...</p>
           ) : (
-            <p className="text-xl sm:text-2xl font-bold tracking-tighter">
-              {currentWeight.toFixed(1)} <span className="text-base font-medium text-muted-foreground">kgs</span>
+            <p className="text-lg font-bold tracking-tighter">
+              {currentWeight.toFixed(1)} <span className="text-xs font-medium text-muted-foreground">kgs</span>
             </p>
           )}
         </CardContent>
@@ -78,17 +77,17 @@ export function WeightSummaryWidgets() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
             <TrendingDown className="h-5 w-5 text-primary" />
-            Weight Loss
+            Loss
           </CardTitle>
         </CardHeader>
         <CardContent>
           {isLoading ? (
-            <p className="text-2xl font-bold">Loading...</p>
+            <p className="text-lg font-bold">...</p>
           ) : (
-            <p className="text-xl sm:text-2xl font-bold tracking-tighter">
-              {weightLoss.toFixed(1)} <span className="text-base font-medium text-muted-foreground">kgs</span>
+            <p className="text-lg font-bold tracking-tighter">
+              {weightLoss.toFixed(1)} <span className="text-xs font-medium text-muted-foreground">kgs</span>
               {weightLoss > 0 && (
-                <span className="text-sm font-medium text-muted-foreground ml-2">({weightLossPercentage.toFixed(1)}%)</span>
+                <span className="text-xs font-medium text-muted-foreground ml-1">({weightLossPercentage.toFixed(1)}%)</span>
               )}
             </p>
           )}

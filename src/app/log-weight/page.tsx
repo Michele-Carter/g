@@ -12,7 +12,7 @@ function LogWeightPage() {
       <WeightSummaryWidgets />
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
+          <CardTitle className="flex items-center gap-2 text-lg">
             <Scale className="h-6 w-6 text-primary" />
             Log New Weight Entry
           </CardTitle>
