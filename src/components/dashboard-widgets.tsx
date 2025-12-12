@@ -108,17 +108,17 @@ export function TotalShots() {
         {isLoading ? (
             <p className="text-2xl font-bold">Loading...</p>
         ) : (
-          <div className="space-y-4">
+          <div className="space-y-1">
             <p className="text-4xl font-bold tracking-tighter">
                 {shotLogs?.length || 0}
             </p>
             {daysUntilNextShot !== null && (
-              <InfoCard
-                icon={<CalendarClock className="h-5 w-5" />}
-                title="Next Shot Due"
-                value={`${daysUntilNextShot} day${daysUntilNextShot !== 1 ? 's' : ''}`}
-                description="Shots are recommended every 7 days."
-              />
+               <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <CalendarClock className="h-4 w-4" />
+                <span>
+                  Next shot due in {daysUntilNextShot} day{daysUntilNextShot !== 1 ? 's' : ''}
+                </span>
+              </div>
             )}
           </div>
         )}
