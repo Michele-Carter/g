@@ -22,9 +22,9 @@ export function WeightSummaryWidgets() {
 
   const { data: weightLogs, isLoading } = useCollection<WeightLog>(weightLogsQuery);
 
-  const { startingWeight, currentWeight, weightLoss } = useMemo(() => {
+  const { startingWeight, currentWeight, weightLoss, weightLossPercentage } = useMemo(() => {
     if (!weightLogs || weightLogs.length === 0) {
-      return { startingWeight: 0, currentWeight: 0, weightLoss: 0 };
+      return { startingWeight: 0, currentWeight: 0, weightLoss: 0, weightLossPercentage: 0 };
     }
 
     const firstLog = weightLogs[0];
@@ -33,8 +33,9 @@ export function WeightSummaryWidgets() {
     const startingWeight = firstLog.weight;
     const currentWeight = lastLog.weight;
     const weightLoss = startingWeight - currentWeight;
+    const weightLossPercentage = startingWeight > 0 ? (weightLoss / startingWeight) * 100 : 0;
 
-    return { startingWeight, currentWeight, weightLoss };
+    return { startingWeight, currentWeight, weightLoss, weightLossPercentage };
   }, [weightLogs]);
 
   return (
@@ -86,6 +87,9 @@ export function WeightSummaryWidgets() {
           ) : (
             <p className="text-2xl font-bold tracking-tighter">
               {weightLoss.toFixed(1)} <span className="text-base font-medium text-muted-foreground">kgs</span>
+              {weightLoss > 0 && (
+                <span className="text-sm font-medium text-muted-foreground ml-2">({weightLossPercentage.toFixed(1)}%)</span>
+              )}
             </p>
           )}
         </CardContent>
