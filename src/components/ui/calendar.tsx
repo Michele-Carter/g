@@ -23,13 +23,22 @@ function Calendar({
   showOutsideDays = true,
   ...props
 }: CalendarProps) {
-  const [month, setMonth] = React.useState<Date>(new Date())
+  const [month, setMonth] = React.useState<Date>(props.month ?? props.defaultMonth ?? new Date());
+
+  React.useEffect(() => {
+    if (props.month) {
+      setMonth(props.month);
+    }
+  }, [props.month]);
 
   return (
     <DayPicker
       showOutsideDays={showOutsideDays}
       month={month}
-      onMonthChange={setMonth}
+      onMonthChange={(newMonth) => {
+        setMonth(newMonth);
+        props.onMonthChange?.(newMonth);
+      }}
       captionLayout="dropdown-buttons"
       fromYear={1900}
       toYear={2100}
@@ -82,16 +91,14 @@ function Calendar({
       }}
       components={{
         /* ---------- Correct v9 chevron override ---------- */
-        Chevron: ({ orientation, className, ...chevProps }) =>
+        Chevron: ({ orientation, ...chevProps }) =>
           orientation === "left" ? (
             <ChevronLeft
-              className={cn("h-5 w-5 text-[#7C4DFF]", className)}
-              {...chevProps}
+              className={cn("h-5 w-5 text-[#7C4DFF]", chevProps.className)}
             />
           ) : (
             <ChevronRight
-              className={cn("h-5 w-5 text-[#7C4DFF]", className)}
-              {...chevProps}
+              className={cn("h-5 w-5 text-[#7C4DFF]", chevProps.className)}
             />
           ),
 
