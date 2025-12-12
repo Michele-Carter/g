@@ -71,7 +71,7 @@ export function ShotLogHistory() {
             <TableHeader>
               <TableRow>
                 <TableHead>Date</TableHead>
-                <TableHead>Dose</TableHead>
+                <TableHead className="text-center">Dose</TableHead>
                 <TableHead className="text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
@@ -79,7 +79,7 @@ export function ShotLogHistory() {
               {sortedLogs.map((log) => (
                 <TableRow key={log.id}>
                   <TableCell>{format(log.date.toDate(), 'PPP')}</TableCell>
-                  <TableCell>{log.dose}</TableCell>
+                  <TableCell className="text-center">{log.dose}</TableCell>
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end">
                       <EditShotLogDialog log={log} />
