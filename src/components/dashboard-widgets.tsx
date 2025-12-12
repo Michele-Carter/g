@@ -108,17 +108,14 @@ export function TotalShots() {
         {isLoading ? (
             <p className="text-2xl font-bold">Loading...</p>
         ) : (
-          <div className="space-y-1">
+          <div className="flex items-baseline justify-between">
             <p className="text-4xl font-bold tracking-tighter">
                 {shotLogs?.length || 0}
             </p>
             {daysUntilNextShot !== null && (
-               <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <CalendarClock className="h-4 w-4" />
-                <span>
+               <span className="text-sm text-muted-foreground">
                   Next shot due in {daysUntilNextShot} day{daysUntilNextShot !== 1 ? 's' : ''}
                 </span>
-              </div>
             )}
           </div>
         )}
