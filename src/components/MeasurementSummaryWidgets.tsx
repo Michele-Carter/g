@@ -16,9 +16,12 @@ const measurementLabels = {
     chest: 'Chest',
     waist: 'Waist',
     hips: 'Hips',
-    upperArms: 'Upper Arms',
+    leftUpperArm: 'Left Upper Arm',
+    rightUpperArm: 'Right Upper Arm',
     leftThigh: 'Left Thigh',
-    rightThigh: 'Right Thigh'
+    rightThigh: 'Right Thigh',
+    leftCalf: 'Left Calf',
+    rightCalf: 'Right Calf'
 };
 
 type MeasurementKey = keyof typeof measurementLabels;

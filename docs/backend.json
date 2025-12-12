@@ -94,9 +94,12 @@
         "chest": { "type": "number" },
         "waist": { "type": "number" },
         "hips": { "type": "number" },
-        "upperArms": { "type": "number" },
         "leftThigh": { "type": "number" },
-        "rightThigh": { "type": "number" }
+        "rightThigh": { "type": "number" },
+        "leftUpperArm": { "type": "number" },
+        "rightUpperArm": { "type": "number" },
+        "leftCalf": { "type": "number" },
+        "rightCalf": { "type": "number" }
       },
       "required": ["date"]
     },

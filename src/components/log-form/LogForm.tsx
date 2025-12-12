@@ -70,9 +70,12 @@ const getLogSchema = (logType: string) => {
         chest: z.coerce.number().optional(),
         waist: z.coerce.number().optional(),
         hips: z.coerce.number().optional(),
-        upperArms: z.coerce.number().optional(),
+        leftUpperArm: z.coerce.number().optional(),
+        rightUpperArm: z.coerce.number().optional(),
         leftThigh: z.coerce.number().optional(),
         rightThigh: z.coerce.number().optional(),
+        leftCalf: z.coerce.number().optional(),
+        rightCalf: z.coerce.number().optional(),
       });
     case 'photos':
       return z.object({
@@ -152,7 +155,7 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
       }
     : {
         date: new Date(),
-        ...(['weight', 'protein', 'calories', 'chest', 'waist', 'hips', 'upperArms', 'leftThigh', 'rightThigh', 'dose'].reduce(
+        ...(['weight', 'protein', 'calories', 'chest', 'waist', 'hips', 'leftUpperArm', 'rightUpperArm', 'leftThigh', 'rightThigh', 'leftCalf', 'rightCalf', 'dose'].reduce(
           (acc, key) => {
             if (formSchema.shape.hasOwnProperty(key)) {
               (acc as any)[key] = '';
@@ -179,7 +182,7 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
     } else {
       form.reset({
         date: new Date(),
-        ...(['weight', 'protein', 'calories', 'chest', 'waist', 'hips', 'upperArms', 'leftThigh', 'rightThigh', 'dose'].reduce(
+        ...(['weight', 'protein', 'calories', 'chest', 'waist', 'hips', 'leftUpperArm', 'rightUpperArm', 'leftThigh', 'rightThigh', 'leftCalf', 'rightCalf', 'dose'].reduce(
           (acc, key) => {
             if (formSchema.shape.hasOwnProperty(key)) {
               (acc as any)[key] = '';
@@ -272,7 +275,7 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
             title: 'Log Added',
             description: 'Your entry has been saved successfully.',
           });
-          form.reset({ date: new Date(), ...(['weight', 'dose', 'chest', 'waist', 'hips', 'upperArms', 'leftThigh', 'rightThigh'].reduce((acc, key) => ({...acc, [key]: ''}), {})) } as any);
+          form.reset({ date: new Date(), ...(['weight', 'dose', 'chest', 'waist', 'hips', 'leftUpperArm', 'rightUpperArm', 'leftThigh', 'rightThigh', 'leftCalf', 'rightCalf'].reduce((acc, key) => ({...acc, [key]: ''}), {})) } as any);
         }
 
 
@@ -428,10 +431,23 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
             />
             <FormField
               control={form.control}
-              name="upperArms"
+              name="leftUpperArm"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Upper Arms (in)</FormLabel>
+                  <FormLabel>Left Upper Arm (in)</FormLabel>
+                  <FormControl>
+                    <Input type="number" step="0.1" {...field} value={field.value || ''} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+             <FormField
+              control={form.control}
+              name="rightUpperArm"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Right Upper Arm (in)</FormLabel>
                   <FormControl>
                     <Input type="number" step="0.1" {...field} value={field.value || ''} />
                   </FormControl>
@@ -458,6 +474,32 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Right Thigh (in)</FormLabel>
+                  <FormControl>
+                    <Input type="number" step="0.1" {...field} value={field.value || ''} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+             <FormField
+              control={form.control}
+              name="leftCalf"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Left Calf (in)</FormLabel>
+                  <FormControl>
+                    <Input type="number" step="0.1" {...field} value={field.value || ''} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+             <FormField
+              control={form.control}
+              name="rightCalf"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Right Calf (in)</FormLabel>
                   <FormControl>
                     <Input type="number" step="0.1" {...field} value={field.value || ''} />
                   </FormControl>
