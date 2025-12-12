@@ -51,7 +51,7 @@ export function WeightSummaryWidgets() {
           {isLoading ? (
             <p className="text-2xl font-bold">Loading...</p>
           ) : (
-            <p className="text-2xl font-bold tracking-tighter">
+            <p className="text-xl sm:text-2xl font-bold tracking-tighter">
               {startingWeight.toFixed(1)} <span className="text-base font-medium text-muted-foreground">kgs</span>
             </p>
           )}
@@ -68,7 +68,7 @@ export function WeightSummaryWidgets() {
           {isLoading ? (
             <p className="text-2xl font-bold">Loading...</p>
           ) : (
-            <p className="text-2xl font-bold tracking-tighter">
+            <p className="text-xl sm:text-2xl font-bold tracking-tighter">
               {currentWeight.toFixed(1)} <span className="text-base font-medium text-muted-foreground">kgs</span>
             </p>
           )}
@@ -85,7 +85,7 @@ export function WeightSummaryWidgets() {
           {isLoading ? (
             <p className="text-2xl font-bold">Loading...</p>
           ) : (
-            <p className="text-2xl font-bold tracking-tighter">
+            <p className="text-xl sm:text-2xl font-bold tracking-tighter">
               {weightLoss.toFixed(1)} <span className="text-base font-medium text-muted-foreground">kgs</span>
               {weightLoss > 0 && (
                 <span className="text-sm font-medium text-muted-foreground ml-2">({weightLossPercentage.toFixed(1)}%)</span>
