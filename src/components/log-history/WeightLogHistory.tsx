@@ -22,6 +22,7 @@ import {
 import { Scale } from 'lucide-react';
 import type { WeightLog } from '@/lib/types';
 import { EditWeightLogDialog } from './EditWeightLogDialog';
+import { DeleteWeightLogDialog } from './DeleteWeightLogDialog';
 
 export function WeightLogHistory() {
   const { firestore, user } = useFirebase();
@@ -81,8 +82,9 @@ export function WeightLogHistory() {
                 <TableRow key={log.id}>
                   <TableCell>{format(log.date.toDate(), 'PPP')}</TableCell>
                   <TableCell>{log.weight.toFixed(1)}</TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-right space-x-2">
                     <EditWeightLogDialog log={log} />
+                    <DeleteWeightLogDialog log={log} />
                   </TableCell>
                 </TableRow>
               ))}
