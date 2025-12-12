@@ -35,7 +35,7 @@ import {
   Calendar as CalendarIcon,
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { useState, useTransition, useEffect } from 'react';
+import { useState, useTransition, useEffect, useMemo } from 'react';
 import {
   getStorage,
   ref,
@@ -157,7 +157,7 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
   const router = useRouter();
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
 
-  const formSchema = getLogSchema(logType);
+  const formSchema = useMemo(() => getLogSchema(logType), [logType]);
   type FormSchemaType = z.infer<typeof formSchema>;
 
   const form = useForm<FormSchemaType>({
@@ -184,7 +184,7 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
         ...(logType === 'photos' ? { photo: null, notes: '' } : {}),
       };
       form.reset(defaultValues as any);
-  }, [logType, logToEdit, formSchema.shape]);
+  }, [logType, logToEdit, formSchema]);
 
   const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -284,13 +284,6 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
       }
     });
   };
-  
-  if (!form.formState.isDirty && !logToEdit) {
-    // Don't render the form until the default values have been set
-    // to prevent hydration errors.
-    return null;
-  }
-
 
   return (
     <Form {...form}>
@@ -608,3 +601,5 @@ export function LogForm({ logType, onSave, logToEdit }: LogFormProps) {
     </Form>
   );
 }
+
+    
