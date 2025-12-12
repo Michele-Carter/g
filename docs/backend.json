@@ -115,6 +115,22 @@
         }
       },
       "required": ["date", "photoUrl"]
+    },
+    "ShotLog": {
+      "title": "ShotLog",
+      "type": "object",
+      "description": "Represents a log entry for medication shots.",
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "dose": {
+          "type": "number",
+          "description": "The dosage of the shot."
+        }
+      },
+      "required": ["date", "dose"]
     }
   },
   "auth": {
@@ -144,6 +160,10 @@
     "/users/{userId}/photoLogs/{photoLogId}": {
       "schema": { "$ref": "#/entities/PhotoLog" },
       "description": "Photo logs for a user."
+    },
+    "/users/{userId}/shotLogs/{shotLogId}": {
+      "schema": { "$ref": "#/entities/ShotLog" },
+      "description": "Shot logs for a user."
     }
   }
 }

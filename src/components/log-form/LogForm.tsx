@@ -36,6 +36,7 @@ import {
   PersonStanding,
   Camera,
   Upload,
+  Syringe,
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState, useTransition, useEffect } from 'react';
@@ -70,6 +71,11 @@ const getLogSchema = (logType: string) => {
         date: z.date(),
         photo: z.any().refine((file) => file, "Photo is required."),
         notes: z.string().optional(),
+      });
+    case 'shots':
+      return z.object({
+        date: z.date(),
+        dose: z.coerce.number().min(0.1, 'Dose is required'),
       });
     default:
       return z.object({});
@@ -107,6 +113,12 @@ const logTypeDetails = {
     icon: <Camera className="h-6 w-6" />,
     collectionName: 'photoLogs',
   },
+  shots: {
+    title: 'Log Shot',
+    description: 'Add a new shot entry.',
+    icon: <Syringe className="h-6 w-6" />,
+    collectionName: 'shotLogs',
+  },
 };
 
 type LogFormProps = {
@@ -127,7 +139,7 @@ export function LogForm({ logType }: LogFormProps) {
     resolver: zodResolver(formSchema),
     defaultValues: {
       date: undefined,
-      ...(['weight', 'protein', 'calories', 'neck', 'waist', 'hips'].reduce((acc, key) => {
+      ...(['weight', 'protein', 'calories', 'neck', 'waist', 'hips', 'dose'].reduce((acc, key) => {
         if(formSchema.shape[key as keyof FormSchemaType]) {
           (acc as any)[key] = '';
         }
@@ -370,6 +382,21 @@ export function LogForm({ logType }: LogFormProps) {
                 />
               </>
             )}
+            {logType === 'shots' && (
+              <FormField
+                control={form.control}
+                name="dose"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Dose (e.g., mg or ml)</FormLabel>
+                    <FormControl>
+                      <Input type="number" step="0.1" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            )}
             <Button type="submit" className="w-full" disabled={isPending}>
               {isPending ? 'Saving...' : 'Save Entry'}
             </Button>
@@ -379,5 +406,3 @@ export function LogForm({ logType }: LogFormProps) {
     </Card>
   );
 }
-
-    

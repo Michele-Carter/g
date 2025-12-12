@@ -22,6 +22,7 @@ import {
   Camera,
   Trash2,
   User,
+  Syringe,
 } from 'lucide-react';
 import { useFirebase } from '@/firebase';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -69,6 +70,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         'calorieLogs',
         'measurementLogs',
         'photoLogs',
+        'shotLogs',
       ];
       for (const collectionName of collections) {
         // This is a placeholder for deleting all documents in a subcollection.
@@ -163,6 +165,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               >
                 <Camera />
                 Log Photos
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                href="/log-shots"
+                isActive={pathname === '/log-shots'}
+                tooltip="Log Shots"
+              >
+                <Syringe />
+                Log Shots
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
