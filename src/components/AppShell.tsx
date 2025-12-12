@@ -129,6 +129,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton
+                href="/log-shots"
+                isActive={pathname === '/log-shots'}
+                tooltip="Log Shots"
+              >
+                <Syringe />
+                Log Shots
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
                 href="/log-protein"
                 isActive={pathname === '/log-protein'}
                 tooltip="Log Protein"
@@ -165,16 +175,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               >
                 <Camera />
                 Log Photos
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                href="/log-shots"
-                isActive={pathname === '/log-shots'}
-                tooltip="Log Shots"
-              >
-                <Syringe />
-                Log Shots
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
