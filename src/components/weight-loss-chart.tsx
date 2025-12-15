@@ -64,7 +64,7 @@ export function WeightLossChart() {
           </CardTitle>
         </div>
       </CardHeader>
-      <CardContent className="flex-grow flex items-center justify-center">
+      <CardContent>
         {isLoading && <p>Loading chart data...</p>}
         {error && (
           <p className="text-destructive">
@@ -84,7 +84,7 @@ export function WeightLossChart() {
           chartData.length > 0 && (
             <ChartContainer
               config={chartConfig}
-              className="min-h-[200px] w-full h-full"
+              className="min-h-[200px] w-full"
             >
               <LineChart
                 accessibilityLayer
@@ -96,8 +96,10 @@ export function WeightLossChart() {
               >
                 <defs>
                   <linearGradient id="colorWeight" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.8}/>
-                    <stop offset="95%" stopColor="hsl(var(--accent))" stopOpacity={0.8}/>
+                    <stop offset="0%" stopColor="hsl(var(--chart-1))" stopOpacity={1}/>
+                    <stop offset="33%" stopColor="hsl(var(--chart-2))" stopOpacity={1}/>
+                    <stop offset="66%" stopColor="hsl(var(--chart-3))" stopOpacity={1}/>
+                    <stop offset="100%" stopColor="hsl(var(--chart-4))" stopOpacity={1}/>
                   </linearGradient>
                 </defs>
                 <CartesianGrid vertical={false} />
