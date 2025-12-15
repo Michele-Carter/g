@@ -24,6 +24,7 @@ import {
   User,
   Syringe,
   GlassWater,
+  Menu,
 } from 'lucide-react';
 import { useFirebase } from '@/firebase';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -99,7 +100,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <SidebarHeader>
           <div className="flex items-center gap-2">
             <LayoutDashboard className="w-5 h-5 text-primary" />
-            <span className="text-lg font-semibold">GLP-1 Pal</span>
+            <span className="text-lg font-semibold">GLP Pal</span>
           </div>
         </SidebarHeader>
         <SidebarContent>
