@@ -244,16 +244,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
-        <header className="flex h-14 items-center gap-4 border-b bg-background px-4 sm:h-16 sm:px-6">
-          <SidebarTrigger />
+        <header className="flex h-14 items-center justify-end gap-4 border-b bg-background px-4 sm:h-16 sm:px-6">
           <div className="flex-1">
             {/* Header Content can go here */}
           </div>
+          <SidebarTrigger />
         </header>
         <main className="flex-1 p-4 sm:p-6">{children}</main>
       </SidebarInset>
     </SidebarProvider>
   );
 }
-
-    
