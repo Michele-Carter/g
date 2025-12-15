@@ -228,10 +228,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="w-56 mb-2">
+                <DropdownMenuLabel>{user.displayName}</DropdownMenuLabel>
                 <VisuallyHidden>
                   <DropdownMenuLabel>User Menu</DropdownMenuLabel>
                 </VisuallyHidden>
-                <DropdownMenuLabel>{user.displayName}</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={handleLogout}>
                   <LogOut className="mr-2 h-4 w-4" />
