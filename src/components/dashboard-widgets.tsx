@@ -124,7 +124,7 @@ export function TotalShots() {
         {isLoading ? (
             <p className="text-2xl font-bold">Loading...</p>
         ) : (
-          <div className="flex flex-col items-start">
+          <div className="flex items-baseline gap-2">
             <p className="text-lg sm:text-[30px] font-bold tracking-tighter">
                 {shotLogs?.length || 0}
             </p>
