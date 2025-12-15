@@ -54,6 +54,7 @@ import { deleteDoc, doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
+import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 
 function MobileMenu() {
   const pathname = usePathname();
@@ -227,6 +228,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="w-56 mb-2">
+                <VisuallyHidden>
+                  <DropdownMenuLabel>User Menu</DropdownMenuLabel>
+                </VisuallyHidden>
                 <DropdownMenuLabel>{user.displayName}</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={handleLogout}>
@@ -247,7 +251,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   </AlertDialogTrigger>
                   <AlertDialogContent>
                     <AlertDialogHeader>
-                      <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                      <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
                       <AlertDialogDescription>
                         This action cannot be undone. This will permanently
                         delete your account and remove all your data from our
