@@ -52,6 +52,7 @@ import { deleteUser } from 'firebase/auth';
 import { deleteDoc, doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -99,7 +100,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <Sidebar side="left">
         <SidebarHeader>
           <div className="flex items-center gap-2">
-            <LayoutDashboard className="w-5 h-5 text-primary" />
+            <Image src="/GLP-PAL-Logo.png" alt="GLP Pal Logo" width={24} height={24} />
             <span className="text-lg font-semibold">GLP Pal</span>
           </div>
         </SidebarHeader>
