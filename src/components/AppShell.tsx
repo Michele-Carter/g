@@ -95,7 +95,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <SidebarProvider>
-      <Sidebar side="right">
+      <Sidebar side="left">
         <SidebarHeader>
           <div className="flex items-center gap-2">
             <LayoutDashboard className="w-5 h-5 text-primary" />
