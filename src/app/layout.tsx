@@ -1,13 +1,17 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase';
 import { AppShell } from '@/components/AppShell';
 
 export const metadata: Metadata = {
-  viewport: "width=device-width, initial-scale=1",
   title: 'GLP-1 Companion',
   description: 'Log and track your GLP-1 journey',
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
 };
 
 export default function RootLayout({

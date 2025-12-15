@@ -203,7 +203,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <Sidebar side="left">
         <SidebarHeader>
           <div className="flex items-center gap-2">
-            <Image src="/GLP-PAL-Logo.png" alt="GLP Pal Logo" width={24} height={24} />
+            <Image src="/GLP-PAL-Logo.png" alt="GLP Pal Logo" width={24} height={24} style={{ height: 'auto' }}/>
             <span className="text-lg font-semibold">GLP Pal</span>
           </div>
         </SidebarHeader>
@@ -268,12 +268,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
-        <header className="flex h-14 items-center justify-between gap-4 border-b bg-background px-4 sm:h-16 sm:px-6">
-          <div className="flex items-center gap-2 md:hidden">
-            <Image src="/GLP-PAL-Logo.png" alt="GLP Pal Logo" width={24} height={24} />
+        <header className="flex h-14 items-center justify-end gap-4 border-b bg-background px-4 sm:h-16 sm:px-6">
+          <div className="flex items-center gap-2 md:hidden flex-1">
+            <Image src="/GLP-PAL-Logo.png" alt="GLP Pal Logo" width={24} height={24} style={{ height: 'auto' }} />
             <span className="text-lg font-semibold">GLP Pal</span>
           </div>
-          <div className="flex-1">
+          <div className="flex-1 hidden md:block">
             {/* Header Content can go here */}
           </div>
           <div className="md:hidden">
