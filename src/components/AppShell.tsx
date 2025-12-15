@@ -11,6 +11,7 @@ import {
   SidebarMenuButton,
   SidebarFooter,
   SidebarInset,
+  useSidebar,
 } from '@/components/ui/sidebar';
 import {
   LayoutDashboard,
@@ -53,6 +54,108 @@ import { deleteDoc, doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
+
+function MobileMenu() {
+  const pathname = usePathname();
+  const { setOpenMobile } = useSidebar();
+
+  const handleLinkClick = () => {
+    setOpenMobile(false);
+  };
+
+  return (
+    <SidebarMenu>
+      <SidebarMenuItem>
+        <SidebarMenuButton
+          href="/"
+          isActive={pathname === '/'}
+          tooltip="Dashboard"
+          onClick={handleLinkClick}
+        >
+          <LayoutDashboard className="text-primary" />
+          Dashboard
+        </SidebarMenuButton>
+      </SidebarMenuItem>
+      <SidebarMenuItem>
+        <SidebarMenuButton
+          href="/log-weight"
+          isActive={pathname === '/log-weight'}
+          tooltip="Log Weight"
+          onClick={handleLinkClick}
+        >
+          <Scale className="text-primary" />
+          Log Weight
+        </SidebarMenuButton>
+      </SidebarMenuItem>
+      <SidebarMenuItem>
+        <SidebarMenuButton
+          href="/log-shots"
+          isActive={pathname === '/log-shots'}
+          tooltip="Log Shots"
+          onClick={handleLinkClick}
+        >
+          <Syringe className="text-primary" />
+          Log Shots
+        </SidebarMenuButton>
+      </SidebarMenuItem>
+      <SidebarMenuItem>
+        <SidebarMenuButton
+          href="/log-water"
+          isActive={pathname === '/log-water'}
+          tooltip="Log Water"
+          onClick={handleLinkClick}
+        >
+          <GlassWater className="text-primary" />
+          Log Water
+        </SidebarMenuButton>
+      </SidebarMenuItem>
+      <SidebarMenuItem>
+        <SidebarMenuButton
+          href="/log-protein"
+          isActive={pathname === '/log-protein'}
+          tooltip="Log Protein"
+          onClick={handleLinkClick}
+        >
+          <Beef className="text-primary" />
+          Log Protein
+        </SidebarMenuButton>
+      </SidebarMenuItem>
+      <SidebarMenuItem>
+        <SidebarMenuButton
+          href="/log-calories"
+          isActive={pathname === '/log-calories'}
+          tooltip="Log Calories"
+          onClick={handleLinkClick}
+        >
+          <Flame className="text-primary" />
+          Log Calories
+        </SidebarMenuButton>
+      </SidebarMenuItem>
+      <SidebarMenuItem>
+        <SidebarMenuButton
+          href="/log-measurements"
+          isActive={pathname === '/log-measurements'}
+          tooltip="Log Measurements"
+          onClick={handleLinkClick}
+        >
+          <PersonStanding className="text-primary" />
+          Log Measurements
+        </SidebarMenuButton>
+      </SidebarMenuItem>
+      <SidebarMenuItem>
+        <SidebarMenuButton
+          href="/log-photos"
+          isActive={pathname === '/log-photos'}
+          tooltip="Log Photos"
+          onClick={handleLinkClick}
+        >
+          <Camera className="text-primary" />
+          Log Photos
+        </SidebarMenuButton>
+      </SidebarMenuItem>
+    </SidebarMenu>
+  );
+}
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -105,88 +208,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </SidebarHeader>
         <SidebarContent>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                href="/"
-                isActive={pathname === '/'}
-                tooltip="Dashboard"
-              >
-                <LayoutDashboard className="text-primary" />
-                Dashboard
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                href="/log-weight"
-                isActive={pathname === '/log-weight'}
-                tooltip="Log Weight"
-              >
-                <Scale className="text-primary" />
-                Log Weight
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                href="/log-shots"
-                isActive={pathname === '/log-shots'}
-                tooltip="Log Shots"
-              >
-                <Syringe className="text-primary" />
-                Log Shots
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                href="/log-water"
-                isActive={pathname === '/log-water'}
-                tooltip="Log Water"
-              >
-                <GlassWater className="text-primary" />
-                Log Water
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                href="/log-protein"
-                isActive={pathname === '/log-protein'}
-                tooltip="Log Protein"
-              >
-                <Beef className="text-primary" />
-                Log Protein
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                href="/log-calories"
-                isActive={pathname === '/log-calories'}
-                tooltip="Log Calories"
-              >
-                <Flame className="text-primary" />
-                Log Calories
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                href="/log-measurements"
-                isActive={pathname === '/log-measurements'}
-                tooltip="Log Measurements"
-              >
-                <PersonStanding className="text-primary" />
-                Log Measurements
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                href="/log-photos"
-                isActive={pathname === '/log-photos'}
-                tooltip="Log Photos"
-              >
-                <Camera className="text-primary" />
-                Log Photos
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
+          <MobileMenu />
         </SidebarContent>
         <SidebarFooter>
           {user && (
@@ -254,7 +276,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="flex-1">
             {/* Header Content can go here */}
           </div>
-          <SidebarTrigger />
+          <div className="md:hidden">
+            <SidebarTrigger />
+          </div>
         </header>
         <main className="flex-1 p-4 sm:p-6">{children}</main>
       </SidebarInset>
