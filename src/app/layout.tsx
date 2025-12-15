@@ -1,28 +1,68 @@
+'use client';
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { AppShell } from '@/components/AppShell';
-import { FirebaseLoader } from '@/components/FirebaseLoader';
+import { FirebaseProvider, initializeFirebase } from '@/firebase';
+import type { FirebaseOptions } from 'firebase/app';
+import { useMemo } from 'react';
 
-export const metadata: Metadata = {
-  title: 'GLP-1 Companion',
-  description: 'Log and track your GLP-1 journey',
+const firebaseConfig: FirebaseOptions = {
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-export const viewport: Viewport = {
-  width: 'device-width',
-  initialScale: 1,
-  maximumScale: 1,
-};
+// We can't use the metadata export in a client component, but we can leave this here
+// for SEO purposes. Next.js will handle it correctly.
+// export const metadata: Metadata = {
+//   title: 'GLP-1 Companion',
+//   description: 'Log and track your GLP-1 journey',
+// };
+
+// export const viewport: Viewport = {
+//   width: 'device-width',
+//   initialScale: 1,
+//   maximumScale: 1,
+// };
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const firebaseServices = useMemo(() => {
+    return initializeFirebase(firebaseConfig);
+  }, []);
+
+  if (!firebaseServices) {
+    return (
+      <html lang="en" className="dark">
+        <body>
+          <div className="flex h-screen w-full items-center justify-center bg-background">
+            <div className="text-center">
+              <h1 className="text-2xl font-bold text-destructive">
+                Firebase Configuration Missing
+              </h1>
+              <p className="text-muted-foreground">
+                Please make sure your environment variables are set correctly.
+              </p>
+            </div>
+          </div>
+        </body>
+      </html>
+    );
+  }
+
   return (
     <html lang="en" className="dark">
       <head>
+        <title>GLP-1 Companion</title>
+        <meta name="description" content="Log and track your GLP-1 journey" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
@@ -35,10 +75,14 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
-        <FirebaseLoader>
+        <FirebaseProvider
+          firebaseApp={firebaseServices.firebaseApp}
+          auth={firebaseServices.auth}
+          firestore={firebaseServices.firestore}
+        >
           <AppShell>{children}</AppShell>
           <Toaster />
-        </FirebaseLoader>
+        </FirebaseProvider>
       </body>
     </html>
   );
