@@ -203,7 +203,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <Sidebar side="left">
         <SidebarHeader>
           <div className="flex items-center gap-2">
-            <Image src="/GLP-PAL-Logo.png" alt="GLP Pal Logo" width={24} height={24} className="h-6 w-auto"/>
+            <div className="relative h-6 w-6">
+              <Image src="/GLP-PAL-Logo.png" alt="GLP Pal Logo" fill={true} sizes="24px" className="object-contain"/>
+            </div>
             <span className="text-lg font-semibold">GLP Pal</span>
           </div>
         </SidebarHeader>
@@ -270,7 +272,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <SidebarInset>
         <header className="flex h-14 items-center justify-end gap-4 border-b bg-background px-4 sm:h-16 sm:px-6">
           <div className="flex items-center gap-2 md:hidden flex-1">
-            <Image src="/GLP-PAL-Logo.png" alt="GLP Pal Logo" width={24} height={24} className="h-6 w-auto" />
+            <div className="relative h-6 w-6">
+              <Image src="/GLP-PAL-Logo.png" alt="GLP Pal Logo" fill={true} sizes="24px" className="object-contain" />
+            </div>
             <span className="text-lg font-semibold">GLP Pal</span>
           </div>
           <div className="flex-1 hidden md:block">
