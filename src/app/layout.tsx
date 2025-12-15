@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
-import { FirebaseClientProvider } from '@/firebase';
 import { AppShell } from '@/components/AppShell';
+import { FirebaseLoader } from '@/components/FirebaseLoader';
+import { FirebaseClientProvider } from '@/firebase';
 
 export const metadata: Metadata = {
   title: 'GLP-1 Companion',
@@ -34,10 +35,12 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
-        <FirebaseClientProvider>
-          <AppShell>{children}</AppShell>
-          <Toaster />
-        </FirebaseClientProvider>
+        <FirebaseLoader>
+          <FirebaseClientProvider>
+            <AppShell>{children}</AppShell>
+            <Toaster />
+          </FirebaseClientProvider>
+        </FirebaseLoader>
       </body>
     </html>
   );

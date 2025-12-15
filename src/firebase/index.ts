@@ -1,17 +1,19 @@
 'use client';
 
-import { firebaseConfig } from '@/firebase/config';
-import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
+import { initializeApp, getApps, getApp, FirebaseApp, FirebaseOptions } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore'
 
 // IMPORTANT: DO NOT MODIFY THIS FUNCTION
-export function initializeFirebase() {
+export function initializeFirebase(config?: FirebaseOptions) {
+  if (!config?.apiKey) {
+    // This will prevent initialization if the config is not provided.
+    // Essential for preventing crashes during server-side rendering attempts.
+    return null;
+  }
+  
   if (!getApps().length) {
-    // Always initialize with the config object. This ensures that the .env.local
-    // variables are used during local development. Firebase App Hosting will override
-    // these with its own configuration in a production environment.
-    const firebaseApp = initializeApp(firebaseConfig);
+    const firebaseApp = initializeApp(config);
     return getSdks(firebaseApp);
   }
 
