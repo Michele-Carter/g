@@ -38,12 +38,12 @@ export function TotalWeightLost() {
   }, [weightLogs]);
 
   return (
-    <Card className="flex flex-col flex-grow">
+    <Card className="flex flex-col flex-grow h-full">
       <CardHeader className="flex flex-row items-center justify-between">
         <div className="space-y-1.5">
-          <CardTitle className="flex flex-col items-start gap-2 text-lg sm:flex-row sm:items-center">
+          <CardTitle className="flex flex-col items-start gap-2 text-lg sm:flex-row sm:items-start">
             <TrendingDown className="h-6 w-6 text-primary" />
-            Total Weight Lost
+            Weight Lost
           </CardTitle>
         </div>
       </CardHeader>
@@ -51,7 +51,7 @@ export function TotalWeightLost() {
         {isLoading ? (
           <p className="text-2xl font-bold">Loading...</p>
         ) : (
-          <p className="text-lg sm:text-4xl font-bold tracking-tighter">
+          <p className="text-lg sm:text-[30px] font-bold tracking-tighter">
             {totalWeightLost.toFixed(1)} <span className="text-xs sm:text-lg font-medium text-muted-foreground">kgs</span>
              {totalWeightLost > 0 && (
                 <span className="text-xs sm:text-base font-medium text-muted-foreground ml-2">({weightLossPercentage.toFixed(1)}%)</span>
@@ -111,10 +111,10 @@ export function TotalShots() {
   
 
   return (
-    <Card className="flex flex-col flex-grow">
+    <Card className="flex flex-col flex-grow h-full">
       <CardHeader className="flex flex-row items-center justify-between">
         <div className="space-y-1.5">
-          <CardTitle className="flex flex-col items-start gap-2 text-lg sm:flex-row sm:items-center">
+          <CardTitle className="flex flex-col items-start gap-2 text-lg sm:flex-row sm:items-start">
             <Syringe className="h-6 w-6 text-primary" />
             Total Shots
           </CardTitle>
@@ -124,8 +124,8 @@ export function TotalShots() {
         {isLoading ? (
             <p className="text-2xl font-bold">Loading...</p>
         ) : (
-          <div className="flex items-baseline justify-between">
-            <p className="text-lg sm:text-4xl font-bold tracking-tighter">
+          <div className="flex flex-col items-start">
+            <p className="text-lg sm:text-[30px] font-bold tracking-tighter">
                 {shotLogs?.length || 0}
             </p>
             <div className="text-xs sm:text-sm">
